@@ -41,7 +41,7 @@ export default function GradeDetail({ grade, lang }: { grade: Grade; lang: Lang 
           <p className={styles.eyebrow + " mt-5"}><bdi dir="ltr">EN 643 · {d.code}</bdi></p>
           <h1>{title}</h1>
           <p>{desc}</p>
-          <div className={styles.actions}><Link className={styles.primary} href={`${buyerUrls[lang]}?grade=${grade}`}>{ar ? "اطلب عرض سعر" : fr ? "Demander une cotation" : "Request a quotation"}</Link></div>
+          <div className={styles.actions}><Link className={styles.primary} href={`${buyerUrls[lang]}?grade=${grade}#prepare`}>{grade === "occ" ? (ar ? "اطلب عرض سعر لكرتون OCC" : fr ? "Demander une cotation OCC" : "Request an OCC quote") : (ar ? "اطلب عرض سعر" : fr ? "Demander une cotation" : "Request a quotation")}</Link></div>
         </div>
         <figure className={styles.heroPhoto}><Image src={"/images/editorial/" + d.image} alt={(ar ? "صورة توضيحية: " : fr ? "Illustration : " : "Illustration: ") + title} fill priority sizes="(max-width: 820px) 100vw, 48vw" /><figcaption>{ar ? "صورة توضيحية" : fr ? "Visuel d’illustration" : "Illustrative image"}</figcaption></figure>
       </div>

@@ -6,19 +6,19 @@ import s from "./BuyerDesk.module.css";
 
 const labels = {
   en: {
-    fields: "Shipment requirements", preview: "Your purchase brief", placeholder: "Fill in the required fields and generate your brief. Nothing is sent automatically.", required: "Fields marked * are required.",
+    fields: "Shipment requirements", preview: "Your purchase brief", placeholder: "Fill in the required fields and generate your brief. Nothing is sent automatically.", required: "Choose the grade, enter your tonnage and add the named port. That’s enough to prepare a request.", optional: "Add shipment details (optional)", portMissing: "Enter a destination or named port.",
     grade: "Grade", tonnage: "Quantity (metric tonnes)", port: "Destination / named port", incoterm: "Preferred Incoterm", window: "Target loading window", cadence: "Order type", notes: "Mill requirements", otherGrade: "Other / mill specification", gradePrompt: "Select a grade", undecided: "To be discussed", one: "Trial lot", regular: "Recurring order", spot: "Spot purchase", portHint: "e.g. Gemlik, Türkiye", windowHint: "e.g. first half of March", notesHint: "Moisture limits, non-paper components, bale requirements, inspection or documents.",
     submit: "Generate my brief", subject: "Recovered paper quote request", email: "Open email to TOHIRE", copy: "Copy brief", download: "Download brief (.txt)", copied: "Brief copied.", notCopied: "Select and copy the text below, or download the brief.", changed: "Inputs changed. Generate the brief again to include your edits.", example: "Load example", exampleNote: "Illustrative only. It does not indicate stock, a price or a shipping offer.", terms: "This is a request, not a quote. The data stays on this page unless you copy, download or open it in your email app.", emailAlt: "After opening your email app, add your name, company and any attachments, then send.", qtyNote: "For recurring orders, enter tonnes per month.",
     gradeNames: ["OCC · corrugated board", "NCC · new corrugated cuttings", "Mixed paper and board", "SOP · sorted office paper"], exampleWindow: "Next available sailing", exampleNotes: "Please confirm bale dimensions, moisture measurement method and loading photos.",
   },
   fr: {
-    fields: "Détails de l’expédition", preview: "Votre demande d’achat", placeholder: "Renseignez les champs obligatoires et générez votre demande. Rien n’est envoyé automatiquement.", required: "Les champs marqués * sont obligatoires.",
+    fields: "Détails de l’expédition", preview: "Votre demande d’achat", placeholder: "Renseignez les champs obligatoires et générez votre demande. Rien n’est envoyé automatiquement.", required: "La qualité, le tonnage et le port suffisent pour préparer votre demande.", optional: "Ajouter des détails d’expédition (facultatif)", portMissing: "Indiquez une destination ou un port.",
     grade: "Qualité", tonnage: "Quantité (tonnes métriques)", port: "Destination / port nommé", incoterm: "Incoterm souhaité", window: "Période de chargement", cadence: "Type d’achat", notes: "Exigences de la papeterie", otherGrade: "Autre / cahier des charges usine", gradePrompt: "Sélectionner une qualité", undecided: "À convenir", one: "Lot d’essai", regular: "Programme régulier", spot: "Achat ponctuel", portHint: "Ex. Gemlik, Turquie", windowHint: "Ex. première quinzaine de mars", notesHint: "Limites d’humidité, composants non papetiers, conditionnement des balles, inspection ou documents.",
     submit: "Générer ma demande", subject: "Demande de cotation papier de récupération", email: "Ouvrir un e-mail à TOHIRE", copy: "Copier la demande", download: "Télécharger (.txt)", copied: "Demande copiée.", notCopied: "Sélectionnez et copiez le texte ci-dessous, ou téléchargez la demande.", changed: "Vous avez modifié des champs. Générez à nouveau la demande pour inclure vos changements.", example: "Charger un exemple", exampleNote: "Exemple indicatif : ni stock, ni prix, ni offre de transport.", terms: "Ceci est une demande, pas une offre. Les données restent sur cette page, sauf si vous les copiez, les téléchargez ou ouvrez votre messagerie.", emailAlt: "Dans votre messagerie, ajoutez votre nom, votre société et les pièces jointes, puis envoyez.", qtyNote: "Pour un programme régulier, indiquez le tonnage mensuel.",
     gradeNames: ["OCC · carton ondulé", "NCC · chutes neuves de carton", "Papiers et cartons mélangés", "SOP · papiers de bureau triés"], exampleWindow: "Prochain départ disponible", exampleNotes: "Merci de confirmer les dimensions des balles, la méthode de mesure de l’humidité et les photos au chargement.",
   },
   ar: {
-    fields: "تفاصيل الشحنة", preview: "طلب عرض السعر", placeholder: "املأ الحقول المطلوبة ثم اضغط على «إعداد الطلب». لن يرسل شيء تلقائيا.", required: "الحقول التي تحمل علامة * مطلوبة.",
+    fields: "تفاصيل الشحنة", preview: "طلب عرض السعر", placeholder: "املأ الحقول المطلوبة ثم اضغط على «إعداد الطلب». لن يرسل شيء تلقائيا.", required: "يكفي تحديد نوع المادة والكمية والميناء لإعداد طلبك.", optional: "أضف تفاصيل الشحنة (اختياري)", portMissing: "أدخل الوجهة أو اسم الميناء.",
     grade: "نوع المادة", tonnage: "الكمية (طن متري)", port: "الوجهة أو الميناء المحدد", incoterm: "شروط التسليم المفضلة (Incoterm)", window: "فترة التحميل المطلوبة", cadence: "نوع الطلب", notes: "متطلبات المصنع", otherGrade: "نوع آخر / حسب مواصفات المصنع", gradePrompt: "اختر نوع المادة", undecided: "يحدد لاحقا", one: "شحنة تجريبية", regular: "طلب منتظم", spot: "طلب لمرة واحدة", portHint: "مثال: غمليك، تركيا", windowHint: "مثال: النصف الأول من مارس", notesHint: "حدود الرطوبة والشوائب، طريقة تجهيز البالات، الفحص أو الوثائق.",
     submit: "إعداد الطلب", subject: "طلب عرض سعر للورق المسترجع", email: "فتح رسالة إلى TOHIRE", copy: "نسخ الطلب", download: "تنزيل الطلب (.txt)", copied: "تم نسخ الطلب.", notCopied: "حدد النص وانسخه أو نزّل الطلب.", changed: "تم تعديل البيانات. أعد إعداد الطلب لتضمين التعديلات.", example: "تعبئة مثال", exampleNote: "هذا مثال للتوضيح، وليس بضاعة متاحة أو عرض سعر أو شحن.", terms: "هذا طلب وليس عرض سعر. تبقى بياناتك في هذه الصفحة ما لم تنسخها أو تنزّلها أو تفتحها في بريدك.", emailAlt: "أضف اسمك واسم شركتك وأي وثائق في بريدك قبل الإرسال.", qtyNote: "للطلبات المنتظمة، اذكر الكمية الشهرية.",
     gradeNames: ["OCC · كرتون مموج مستعمل", "NCC · قصاصات كرتون جديدة", "ورق وكرتون مختلط", "SOP · ورق مكاتب مفروز"], exampleWindow: "أقرب موعد شحن متاح", exampleNotes: "يرجى تأكيد مقاسات البالات وطريقة قياس الرطوبة وإمكانية توفير صور التحميل.",
@@ -30,6 +30,7 @@ export default function QuoteBuilder({ lang }: { lang: keyof typeof labels }) {
   const t = labels[lang];
   const form = useRef<HTMLFormElement>(null);
   const output = useRef<HTMLTextAreaElement>(null);
+  const optional = useRef<HTMLDetailsElement>(null);
   const [brief, setBrief] = useState("");
   const [stale, setStale] = useState(false);
   const [example, setExample] = useState(false);
@@ -54,7 +55,7 @@ export default function QuoteBuilder({ lang }: { lang: keyof typeof labels }) {
     const read = (key: string) => String(v.get(key) || "").trim();
     const port = e.currentTarget.elements.namedItem("port");
     if (!read("port") && port instanceof HTMLInputElement) {
-      port.setCustomValidity(t.required);
+      port.setCustomValidity(t.portMissing);
       port.reportValidity();
       return;
     }
@@ -85,6 +86,7 @@ export default function QuoteBuilder({ lang }: { lang: keyof typeof labels }) {
         field.value = value;
       }
     }
+    if (optional.current) optional.current.open = true;
     setExample(true);
     setStale(Boolean(brief));
     setNotice("");
@@ -106,11 +108,16 @@ export default function QuoteBuilder({ lang }: { lang: keyof typeof labels }) {
         <label>{t.grade} *<select name="grade" required defaultValue=""><option value="" disabled>{t.gradePrompt}</option>{grades.map((g,i) => <option key={g} value={g}>{t.gradeNames[i] || t.otherGrade}</option>)}</select></label>
         <label>{t.tonnage} *<input name="tonnage" type="number" dir="ltr" inputMode="decimal" min="0.1" max="1000000" step="0.1" aria-describedby="quote-quantity-hint" required/><small id="quote-quantity-hint">{t.qtyNote}</small></label>
         <label>{t.port} *<input name="port" required maxLength={100} placeholder={t.portHint}/></label>
-        <label>{t.incoterm}<select name="incoterm" defaultValue=""><option value="">{t.undecided}</option><option>FOB</option><option>CFR</option><option>CIF</option><option>FCA</option></select></label>
-        <label>{t.cadence}<select name="cadence" defaultValue=""><option value="">{t.undecided}</option><option value="trial">{t.one}</option><option value="regular">{t.regular}</option><option value="spot">{t.spot}</option></select></label>
-        <label>{t.window}<input name="window" maxLength={100} placeholder={t.windowHint}/></label>
-        <label className={s.full}>{t.notes}<textarea name="notes" maxLength={350} rows={3} placeholder={t.notesHint} /></label>
       </div>
+      <details ref={optional} className={s.optional}>
+        <summary>{t.optional}</summary>
+        <div className={s.inputs}>
+          <label>{t.incoterm}<select name="incoterm" defaultValue=""><option value="">{t.undecided}</option><option>FOB</option><option>CFR</option><option>CIF</option><option>FCA</option></select></label>
+          <label>{t.cadence}<select name="cadence" defaultValue=""><option value="">{t.undecided}</option><option value="trial">{t.one}</option><option value="regular">{t.regular}</option><option value="spot">{t.spot}</option></select></label>
+          <label>{t.window}<input name="window" maxLength={100} placeholder={t.windowHint}/></label>
+          <label className={s.full}>{t.notes}<textarea name="notes" maxLength={350} rows={3} placeholder={t.notesHint} /></label>
+        </div>
+      </details>
       <div className={s.controls}><button className={s.mainButton} type="submit">{t.submit}</button><button className={s.quietButton} type="button" onClick={loadExample}>{t.example}</button></div>
       {example && <p className={s.hint} role="status">{t.exampleNote}</p>}
     </form>
