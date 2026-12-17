@@ -5,48 +5,13 @@ export const contentType = "image/png";
 
 export default function OgImage() {
   return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          background: "linear-gradient(135deg, #0b1f16 0%, #30803F 100%)",
-          color: "white",
-          padding: 64,
-          alignItems: "center",
-          justifyContent: "space-between",
-          fontFamily: "sans-serif",
-        }}
-      >
-        <div style={{ display: "flex", flexDirection: "column", gap: 16, maxWidth: 760 }}>
-          <div style={{ fontSize: 56, fontWeight: 800, lineHeight: 1.1 }}>
-            Tohire Trading
-          </div>
-          <div style={{ fontSize: 28, opacity: 0.95 }}>
-            Connecting reliable suppliers and buyers of recyclables worldwide.
-          </div>
-          <div style={{ marginTop: 8, fontSize: 20, opacity: 0.8 }}>
-            tohiretrading.com
-          </div>
-        </div>
-        <div
-          style={{
-            width: 200,
-            height: 200,
-            borderRadius: 24,
-            background: "rgba(255,255,255,0.1)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 64,
-            fontWeight: 900,
-          }}
-        >
-          TT
-        </div>
+    <div style={{ width:"100%", height:"100%", display:"flex", flexDirection:"column", justifyContent:"space-between", background:"#15382d", color:"#f9f7ed", padding:"68px 80px", fontFamily:"sans-serif" }}>
+      <div style={{ display:"flex", fontSize:31, fontWeight:800, letterSpacing:5, color:"#dbeab9" }}>TOHIRE TRADING MOROCCO</div>
+      <div style={{ display:"flex", flexDirection:"column", gap:17 }}>
+        <div style={{ display:"flex", fontSize:77, fontWeight:800, letterSpacing:-3, maxWidth:950, lineHeight:1.04 }}>Recovered paper from Morocco</div>
+        <div style={{ display:"flex", fontSize:31, color:"#e3eae0" }}>OCC · NCC · Mixed paper · Sorted office paper</div>
       </div>
-    ),
-    { ...size }
+      <div style={{ display:"flex", borderTop:"1px solid #9db19c", paddingTop:22, fontSize:24 }}>CASABLANCA · TOHIRETRADING.COM</div>
+    </div>, size,
   );
 }

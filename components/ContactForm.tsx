@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 
 const strings = {
@@ -11,6 +11,16 @@ const field = "mt-1 min-h-11 w-full rounded-md border border-[#aebdae] bg-[#fff]
 
 export default function ContactForm({ lang = "en" }: { lang?: "en" | "fr" }) {
   const t = strings[lang];
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const intent = params.get("intent");
+    const grade = params.get("grade");
+    const select = formRef.current?.elements.namedItem("intent");
+    const material = formRef.current?.elements.namedItem("material");
+    if ((intent === "buy" || intent === "sell") && select instanceof HTMLSelectElement && !select.value) select.value = intent;
+    if (grade && material instanceof HTMLInputElement && !material.value) material.value = grade.slice(0, 160);
+  }, []);
   const [fallback, setFallback] = useState("mailto:contact@tohiretrading.com");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
@@ -43,7 +53,7 @@ export default function ContactForm({ lang = "en" }: { lang?: "en" | "fr" }) {
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-4 text-sm font-medium text-[#172d26]" aria-busy={status === "sending"}>
+    <form ref={formRef} onSubmit={submit} className="grid gap-4 text-sm font-medium text-[#172d26]" aria-busy={status === "sending"}>
       <label>{t.intent}
         <select className={field} name="intent" required defaultValue="">
           <option value="" disabled>{t.choose}</option>

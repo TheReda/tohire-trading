@@ -16,7 +16,7 @@ export function gradeMetadata(grade: Grade, lang: Lang): Metadata {
   const d = data[grade];
   const url = lang === "fr" ? d.frPath : d.enPath;
   const [title, description] = d[lang];
-  return { title: `${title} · EN 643 ${d.code}`, description, alternates: { canonical: url, languages: { en: d.enPath, fr: d.frPath } }, openGraph: { title, description, url, locale: lang === "fr" ? "fr_MA" : "en_GB", images: ["/og.png"] } };
+  return { title: `${title} · EN 643 ${d.code}`, description, alternates: { canonical: url, languages: { en: d.enPath, fr: d.frPath } }, openGraph: { title, description, url, locale: lang === "fr" ? "fr_MA" : "en_GB", images: ["/opengraph-image"] } };
 }
 export default function GradeDetail({ grade, lang }: { grade: Grade; lang: Lang }) {
   const d = data[grade];
@@ -37,7 +37,7 @@ export default function GradeDetail({ grade, lang }: { grade: Grade; lang: Lang 
           <p className={styles.eyebrow + " mt-5"}>EN 643 · {d.code}</p>
           <h1>{title}</h1>
           <p>{desc}</p>
-          <div className={styles.actions}><Link className={styles.primary} href={home + "#inquiry"}>{fr ? "Nous contacter" : "Contact TOHIRE"}</Link></div>
+          <div className={styles.actions}><Link className={styles.primary} href={`${home}?intent=buy&grade=${encodeURIComponent(title + " · " + d.code)}#inquiry`}>{fr ? "Demander une cotation" : "Request a quotation"}</Link></div>
         </div>
         <figure className={styles.heroPhoto}><Image src={"/images/grades/" + d.image} alt={title} fill priority sizes="(max-width: 820px) 100vw, 48vw" /></figure>
       </div>

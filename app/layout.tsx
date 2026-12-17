@@ -6,8 +6,8 @@ export const metadata: Metadata = {
   title: { default: "Recovered Paper Trading in Morocco | TOHIRE", template: "%s | TOHIRE" },
   description: "TOHIRE Trading Morocco connects recovered paper suppliers and mills. OCC, NCC, mixed paper and export logistics from Casablanca.",
   alternates: { canonical: "/", languages: { en: "/", fr: "/fr", "x-default": "/" } },
-  openGraph: { url: "/", siteName: "TOHIRE Trading Morocco", locale: "en_GB", title: "Recovered Paper Trading in Morocco | TOHIRE", description: "Recovered paper sourcing and export logistics from Casablanca.", images: ["/og.png"], type: "website" },
-  twitter: { card: "summary_large_image", images: ["/og.png"] },
+  openGraph: { url: "/", siteName: "TOHIRE Trading Morocco", locale: "en_GB", title: "Recovered Paper Trading in Morocco | TOHIRE", description: "Recovered paper sourcing and export logistics from Casablanca.", images: ["/opengraph-image"], type: "website" },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
 };
 const organization = {
   "@context": "https://schema.org",

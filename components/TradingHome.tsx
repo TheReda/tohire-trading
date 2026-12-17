@@ -18,6 +18,7 @@ const grades = [
 export default function TradingHome({ lang }: { lang: "en" | "fr" }) {
   const fr = lang === "fr";
   const home = fr ? "/fr" : "/";
+  const millPage = fr ? "/fr/achat-papier-recycle-maroc" : "/en/wastepaper-morocco";
   const steps = fr ? [
     ["Sourcing", "Préparateurs, collecteurs et industriels : partagez votre qualité, votre volume et votre lieu de chargement."],
     ["Qualité", "Nous convenons des spécifications, du conditionnement et des contrôles nécessaires avant l’expédition."],
@@ -38,7 +39,7 @@ export default function TradingHome({ lang }: { lang: "en" | "fr" }) {
           </Link>
           <nav className={styles.nav} aria-label={fr ? "Navigation principale" : "Main navigation"}>
             <a href="#materials">{fr ? "Matières" : "Materials"}</a>
-            <a href="#solutions">{fr ? "Services" : "Services"}</a>
+            <Link href={millPage}>{fr ? "Papeteries" : "For mills"}</Link>
             <a href="#resources">{fr ? "Ressources" : "Resources"}</a>
           </nav>
           <div className={styles.headerActions}>
@@ -99,7 +100,7 @@ export default function TradingHome({ lang }: { lang: "en" | "fr" }) {
             <div>
               <p className={styles.kicker}>{fr ? "Parlons de votre prochain lot" : "Let’s talk about your next shipment"}</p>
               <h2>{fr ? "Une offre ou un besoin ?" : "Have a lot to sell or a grade to source?"}</h2>
-              <div className={styles.path} id="buy"><strong>{fr ? "Pour les papeteries et acheteurs" : "For mills and buyers"}</strong><p>{fr ? "Indiquez la qualité recherchée, le tonnage et le port de destination." : "Tell us the grade, tonnage and destination port you need."}</p><EnquiryLink intent="buy">{fr ? "Décrire mon besoin" : "Describe my requirement"}</EnquiryLink></div>
+              <div className={styles.path} id="buy"><strong>{fr ? "Pour les papeteries et acheteurs" : "For mills and buyers"}</strong><p>{fr ? "Indiquez la qualité recherchée, le tonnage et le port de destination." : "Tell us the grade, tonnage and destination port you need."}</p><EnquiryLink intent="buy">{fr ? "Décrire mon besoin" : "Describe my requirement"}</EnquiryLink><br /><Link href={millPage}>{fr ? "Approvisionnement des papeteries" : "Sourcing guide for mills"}</Link></div>
               <div className={styles.path} id="sell"><strong>{fr ? "Pour les fournisseurs" : "For suppliers"}</strong><p>{fr ? "Indiquez la qualité, le volume disponible et le lieu de chargement." : "Tell us the grade, available volume and loading location."}</p><EnquiryLink intent="sell">{fr ? "Présenter mon lot" : "Tell us about my lot"}</EnquiryLink></div>
               <div className={styles.direct}><a href={`mailto:${email}`}>{email}</a><a href={`tel:${phone}`}>+31 6 21 93 94 20</a><a href={whatsapp}>WhatsApp</a></div>
             </div>

@@ -7,8 +7,9 @@ const paired = [
   ["/en/mixed-paper", "/fr/papiers-melanges"],
   ["/en/shavings-ncc", "/fr/chutes-carton-ncc"],
   ["/en/sop-office-paper", "/fr/papiers-bureau-tries"],
+  ["/en/wastepaper-morocco", "/fr/achat-papier-recycle-maroc"],
 ] as const;
-const single = ["/en/wastepaper-morocco", "/en643"];
+const single = ["/en643"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
