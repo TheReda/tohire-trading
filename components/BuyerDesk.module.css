@@ -28,3 +28,7 @@
 .hero{background:#f3f4ed;color:#202820;border-bottom:1px solid #e4e6de}
 .hero p{color:#35634d}.intro{color:#4c5750}
 .fields,.output{border-radius:1.05rem}.output{background:#eef3eb}.checklist{background:#f7f7f2}
+.prepare{scroll-margin-block-start:5.5rem}
+.optional{margin-block:0 1rem;border-block:1px solid #dce5da}
+.optional summary{min-height:2.75rem;cursor:pointer;padding-block:.6rem;color:#173b2f;font-weight:700}
+.optional summary:focus-visible{outline:2px solid #286548;outline-offset:2px}

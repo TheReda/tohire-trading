@@ -72,7 +72,7 @@ export default function BuyerDesk({ lang }: { lang: Lang }) {
         <p>{t.tag}</p><h1>{t.title}</h1><div className={desk.intro}>{t.intro}</div>
         <div className={site.actions}><a href="#prepare" className={site.primary}>{t.start}</a><a href="#checklist" className={site.secondary}>{t.guide}</a></div>
       </div></section>
-      <section aria-label={t.start} id="prepare" className={desk.wrap}><QuoteBuilder lang={lang} /></section>
+      <section aria-label={t.start} id="prepare" className={`${desk.wrap} ${desk.prepare}`}><QuoteBuilder lang={lang} /></section>
       <section id="checklist" className={desk.checklist}><div className={desk.wrap}>
         <h2>{t.checklist}</h2><ol>{t.items.map(([title, body], i) => <li key={title}><span aria-hidden="true">0{i+1}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
         <a href="https://www.cepi.org/wp-content/uploads/2021/09/REC-18-024-002.pdf">{t.source} (PDF)</a>
