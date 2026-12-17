@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/"]
     },
-    sitemap: "https://tohiretrading.com/sitemap.xml",
-    host: "https://tohiretrading.com"
+    sitemap: "https://www.tohiretrading.com/sitemap.xml",
+    host: "https://www.tohiretrading.com"
   };
 }

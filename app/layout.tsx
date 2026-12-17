@@ -1,64 +1,23 @@
 import type { Metadata } from "next";
-
-
-export const metadata = {
-  metadataBase: new URL("https://tohiretrading.com"),
-  title: {
-    default: "ToHiRe Trading Morocco — Recycling",
-    template: "%s | ToHiRe Trading Morocco"
-  },
-  description: "We trade EN643 grades (OCC, NCC, mixed paper, SOP) across Europe, Africa and Asia. Fast decisions, end-to-end logistics, compliant exports.",
-  alternates: {
-    canonical: "https://tohiretrading.com/",
-    languages: {
-      "en": "https://tohiretrading.com/",
-      "fr": "https://tohiretrading.com/"
-    }
-  },
-  openGraph: {
-    title: "Wastepaper (OCC) Export • Recycling Broker • ToHiRe Trading Morocco",
-    description: "EN643 grades • OCC, NCC, Mixed Paper, SOP • Europe • Africa • Asia • Fast decisions • End-to-end logistics.",
-    url: "https://tohiretrading.com/",
-    siteName: "ToHiRe Trading Morocco",
-    images: ["https://tohiretrading.com/og.png"],
-    type: "website"
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Wastepaper (OCC) Export • Recycling Broker • ToHiRe Trading Morocco",
-    description: "EN643 grades • OCC, NCC, Mixed Paper, SOP • Europe • Africa • Asia • Fast decisions • End-to-end logistics.",
-    images: ["https://tohiretrading.com/og.png"]
-  }
-};
-
 import "./globals.css";
 
+export const metadata: Metadata = {
+  metadataBase: new URL("https://www.tohiretrading.com"),
+  title: { default: "Recovered Paper Trading in Morocco | TOHIRE", template: "%s | TOHIRE" },
+  description: "TOHIRE Trading Morocco connects recovered paper suppliers and mills. OCC, NCC, mixed paper and export logistics from Casablanca.",
+  alternates: { canonical: "/", languages: { en: "/", fr: "/fr", "x-default": "/" } },
+  openGraph: { url: "/", siteName: "TOHIRE Trading Morocco", locale: "en_GB", title: "Recovered Paper Trading in Morocco | TOHIRE", description: "Recovered paper sourcing and export logistics from Casablanca.", images: ["/og.png"], type: "website" },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
+};
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "TOHIRE Trading Morocco",
+  legalName: "TOHIRE Trading Morocco SARL",
+  url: "https://www.tohiretrading.com/",
+  address: { "@type": "PostalAddress", addressLocality: "Casablanca", addressCountry: "MA" },
+  contactPoint: { "@type": "ContactPoint", contactType: "sales", email: "contact@tohiretrading.com", telephone: "+31621939420", availableLanguage: ["English", "French"] },
+};
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "ToHiRe Trading Morocco",
-    url: "https://www.tohire-trading.example",
-    logo: "/logo-dark.svg",
-    address: { "@type": "PostalAddress", addressLocality: "Casablanca", addressCountry: "MA" },
-    contactPoint: [{ "@type": "ContactPoint", contactType: "sales", email: "reda.elhattab@outlook.com", telephone: "+31621939420" }],
-    sameAs: []
-  };
-
-  return (
-    <html lang="en">
-      
-  <head>
-        <script key="ld-org" type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"ToHiRe Trading Morocco\",\"url\":\"https://tohiretrading.com/\",\"logo\":\"https://tohiretrading.com/og.png\",\"contactPoint\":{\"@type\":\"ContactPoint\",\"email\":\"contact@tohiretrading.com\",\"contactType\":\"sales\"}}" }} />
-        <script key="ld-site" type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"url\":\"https://tohiretrading.com/\",\"name\":\"ToHiRe Trading Morocco\",\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":\"https://tohiretrading.com/?q={search_term_string}\",\"query-input\":\"required name=search_term_string\"}}" }} />
-  </head>
-<body>
-        {children}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </body>
-    </html>
-  );
+  return <html lang="en"><body>{children}<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} /></body></html>;
 }

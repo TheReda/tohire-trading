@@ -1,0 +1,52 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { Metadata } from "next";
+import styles from "./TradingHome.module.css";
+
+const data = {
+  occ: { code: "1.05", image: "occ.jpg", en: ["Old corrugated containers (OCC)", "Recovered corrugated boxes and sheets, sorted and prepared for shipment."], fr: ["Cartons ondulés usagés (OCC)", "Caisses et plaques de carton ondulé récupérées, triées et préparées pour l’expédition."], enPath: "/en/occ", frPath: "/fr/occ-carton-maroc" },
+  ncc: { code: "4.01", image: "shavings.jpg", en: ["New corrugated cuttings (NCC)", "Unused offcuts from corrugated board converting and production."], fr: ["Chutes neuves de carton ondulé (NCC)", "Chutes neuves issues de la production et de la transformation du carton ondulé."], enPath: "/en/shavings-ncc", frPath: "/fr/chutes-carton-ncc" },
+  mixed: { code: "1.02", image: "mixed.jpg", en: ["Sorted mixed paper and board", "Sorted mixtures of paper and board. The composition is confirmed for each lot."], fr: ["Papiers et cartons mélangés triés", "Mélanges de papiers et de cartons triés. La composition est confirmée pour chaque lot."], enPath: "/en/mixed-paper", frPath: "/fr/papiers-melanges" },
+  sop: { code: "2.05", image: "sop.jpg", en: ["Sorted office paper (SOP)", "Sorted office paper for mill supply. Packing and specifications are confirmed before shipment."], fr: ["Papiers de bureau triés (SOP)", "Papiers de bureau triés destinés aux papeteries. Le conditionnement et les spécifications sont confirmés avant expédition."], enPath: "/en/sop-office-paper", frPath: "/fr/papiers-bureau-tries" },
+} as const;
+type Grade = keyof typeof data;
+type Lang = "en" | "fr";
+
+export function gradeMetadata(grade: Grade, lang: Lang): Metadata {
+  const d = data[grade];
+  const url = lang === "fr" ? d.frPath : d.enPath;
+  const [title, description] = d[lang];
+  return { title: `${title} · EN 643 ${d.code}`, description, alternates: { canonical: url, languages: { en: d.enPath, fr: d.frPath } }, openGraph: { title, description, url, locale: lang === "fr" ? "fr_MA" : "en_GB", images: ["/og.png"] } };
+}
+export default function GradeDetail({ grade, lang }: { grade: Grade; lang: Lang }) {
+  const d = data[grade];
+  const fr = lang === "fr";
+  const home = fr ? "/fr" : "/";
+  const [title, desc] = d[lang];
+  return <main className={styles.site} lang={lang}>
+    <div className={styles.header}>
+      <div className={styles.headerInner}>
+        <Link href={home} className={styles.brand}><span><strong>TOHIRE</strong><small>TRADING MOROCCO</small></span></Link>
+        <Link className={styles.language} href={fr ? d.enPath : d.frPath} hrefLang={fr ? "en" : "fr"}>{fr ? "EN" : "FR"}</Link>
+      </div>
+    </div>
+    <section className={styles.hero}>
+      <div className={styles.heroInner}>
+        <div className={styles.heroCopy}>
+          <Link href={home + "#materials"} className="underline">{fr ? "Toutes les matières" : "All grades"}</Link>
+          <p className={styles.eyebrow + " mt-5"}>EN 643 · {d.code}</p>
+          <h1>{title}</h1>
+          <p>{desc}</p>
+          <div className={styles.actions}><Link className={styles.primary} href={home + "#inquiry"}>{fr ? "Nous contacter" : "Contact TOHIRE"}</Link></div>
+        </div>
+        <figure className={styles.heroPhoto}><Image src={"/images/grades/" + d.image} alt={title} fill priority sizes="(max-width: 820px) 100vw, 48vw" /></figure>
+      </div>
+    </section>
+    <section className={styles.section}>
+      <h2>{fr ? "Préparer votre demande" : "What to include in your enquiry"}</h2>
+      <p className={styles.intro}>{fr ? "Précisez le tonnage, le conditionnement, le lieu de chargement ou le port de destination ainsi que vos exigences de qualité et de délai." : "Include tonnage, packing, loading location or destination port, and any quality or timing requirements."}</p>
+      <div className={styles.resourceLinks}>{Object.values(data).filter(x => x !== d).map(x => <Link key={x.code} href={fr ? x.frPath : x.enPath}>{x[lang][0]}</Link>)}</div>
+    </section>
+    <footer className={styles.footer}><div className={styles.footerInner}><strong>TOHIRE TRADING MOROCCO SARL</strong><p>Casablanca, {fr ? "Maroc" : "Morocco"}</p><a href="mailto:contact@tohiretrading.com">contact@tohiretrading.com</a></div></footer>
+  </main>;
+}
