@@ -2,3 +2,14 @@
 .switcher a{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding-inline:.38rem}
 .switcher a[aria-current]{text-decoration:underline;text-underline-offset:.3rem}
 @media(max-width:420px){.switcher a{padding-inline:.26rem}}
+
+.controls{display:inline-flex;align-items:center;gap:.25rem;flex-shrink:0}
+.themeToggle{display:inline-grid;place-items:center;min-inline-size:2.75rem;min-block-size:2.75rem;flex-shrink:0;border:1px solid var(--theme-border);border-radius:50%;color:var(--theme-link);background:transparent}
+.themeToggle:hover{background:var(--panel)}
+.themeToggle:focus-visible{outline:2px solid var(--form-focus);outline-offset:2px}
+.themeToggle svg{width:1.15rem;height:1.15rem;grid-area:1/1}
+.sun{display:none}
+:global(html[data-theme="dark"]) .switcher{color:var(--theme-link)}
+:global(html[data-theme="dark"]) .sun{display:block}
+:global(html[data-theme="dark"]) .moon{display:none}
+@media(max-width:440px){.controls{gap:.14rem}}

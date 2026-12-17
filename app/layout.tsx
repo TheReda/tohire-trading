@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { themeBoot } from "../lib/site-theme";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.tohiretrading.com"),
@@ -19,5 +20,5 @@ const organization = {
   contactPoint: { "@type": "ContactPoint", contactType: "sales", email: "contact@tohiretrading.com", telephone: "+31621939420", availableLanguage: ["English", "French"] },
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en"><body>{children}<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} /></body></html>;
+  return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeBoot }} /></head><body>{children}<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} /></body></html>;
 }

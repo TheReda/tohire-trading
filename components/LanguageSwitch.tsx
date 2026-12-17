@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Lang } from "../lib/site-locales";
+import ThemeToggle from "./ThemeToggle";
 import styles from "./LanguageSwitch.module.css";
 
 const locales = [
@@ -10,8 +11,8 @@ const locales = [
 const label = { en: "Language", fr: "Langue", ar: "اللغة" };
 
 export default function LanguageSwitch({ lang, urls }: { lang: Lang; urls: Record<Lang, string> }) {
-  return <nav className={styles.switcher} aria-label={label[lang]} dir="ltr">
+  return <div className={styles.controls}><nav className={styles.switcher} aria-label={label[lang]} dir="ltr">
     {locales.map(({ code, short, name }) =>
       <Link key={code} href={urls[code]} hrefLang={code} lang={code} aria-label={name} aria-current={code === lang ? "page" : undefined}>{short}</Link>)}
-  </nav>;
+  </nav><ThemeToggle lang={lang} /></div>;
 }

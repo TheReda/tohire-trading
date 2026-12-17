@@ -79,3 +79,39 @@
 .site[dir=rtl]{font-family:Tahoma,"Noto Sans Arabic",Arial,sans-serif}
 .site[dir=rtl] h1,.site[dir=rtl] h2,.site[dir=rtl] h3,.site[dir=rtl] .eyebrow,.site[dir=rtl] .kicker{letter-spacing:normal}
 .site[dir=rtl] h1,.site[dir=rtl] h2{line-height:1.22}
+
+:global(html[data-theme="dark"]) .site{color-scheme:dark;background:var(--bg);color:var(--fg);--ink:var(--theme-link);--line:var(--theme-border);--forest:var(--surface)}
+:global(html[data-theme="dark"]) .header{background:var(--bg)}
+:global(html[data-theme="dark"]) .hero{background:var(--panel);color:var(--fg);border-color:var(--line)}
+:global(html[data-theme="dark"]) .eyebrow,
+:global(html[data-theme="dark"]) .kicker,
+:global(html[data-theme="dark"]) .tag,
+:global(html[data-theme="dark"]) .gradeCopy a,
+:global(html[data-theme="dark"]) .path a,
+:global(html[data-theme="dark"]) .direct a,
+:global(html[data-theme="dark"]) .resourceLinks a{color:var(--theme-link)}
+:global(html[data-theme="dark"]) .heroCopy>p:last-of-type,
+:global(html[data-theme="dark"]) .intro,
+:global(html[data-theme="dark"]) .steps p,
+:global(html[data-theme="dark"]) .path p,
+:global(html[data-theme="dark"]) .millFaq p,
+:global(html[data-theme="dark"]) .footer p{color:var(--muted)}
+:global(html[data-theme="dark"]) .grade,
+:global(html[data-theme="dark"]) .form,
+:global(html[data-theme="dark"]) .millFaq details{background:var(--surface)}
+:global(html[data-theme="dark"]) .services,
+:global(html[data-theme="dark"]) .resources,
+:global(html[data-theme="dark"]) .footer,
+:global(html[data-theme="dark"]) .buyerBand{background:var(--panel);color:var(--fg);border-color:var(--line)}
+:global(html[data-theme="dark"]) .steps article,
+:global(html[data-theme="dark"]) .resourceLinks a,
+:global(html[data-theme="dark"]) .gradePhoto,
+:global(html[data-theme="dark"]) .mark{background:var(--surface-raised);border-color:var(--line)}
+:global(html[data-theme="dark"]) .secondary{color:var(--theme-link);border-color:var(--form-border)}
+:global(html[data-theme="dark"]) .secondary:hover{background:var(--surface-raised)}
+:global(html[data-theme="dark"]) .primary,
+:global(html[data-theme="dark"]) .headerContact{background:var(--form-action);color:var(--form-action-text)}
+:global(html[data-theme="dark"]) .primary:hover,
+:global(html[data-theme="dark"]) .headerContact:hover{background:var(--form-action-hover)}
+:global(html[data-theme="dark"]) .site a:focus-visible,
+:global(html[data-theme="dark"]) .site button:focus-visible{outline-color:var(--theme-accent)}

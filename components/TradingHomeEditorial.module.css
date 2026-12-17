@@ -43,3 +43,23 @@
 .home[dir=rtl] .heroImage figcaption{right:auto;inset-inline-end:.75rem}
 .home[dir=rtl] .actions svg,.home[dir=rtl] .arrow svg,.home[dir=rtl] .mill .primary svg,.home[dir=rtl] .textLink svg{transform:scaleX(-1)}
 @media(max-width:360px){.headerQuote{display:none}}
+
+:global(html[data-theme="dark"]) .home{background:var(--bg);color:var(--fg);--green:var(--theme-link);--text:var(--fg);--muted:var(--theme-muted);--line:var(--theme-border)}
+:global(html[data-theme="dark"]) .header{background:var(--bg)}
+:global(html[data-theme="dark"]) .hero,
+:global(html[data-theme="dark"]) .mill,
+:global(html[data-theme="dark"]) .footer{background:var(--panel)}
+:global(html[data-theme="dark"]) .kicker,
+:global(html[data-theme="dark"]) .textLink,
+:global(html[data-theme="dark"]) .cardBody p{color:var(--theme-link)}
+:global(html[data-theme="dark"]) .footer p,
+:global(html[data-theme="dark"]) .footer a{color:var(--muted)}
+:global(html[data-theme="dark"]) .headerQuote,
+:global(html[data-theme="dark"]) .arrow{border-color:var(--theme-border)}
+:global(html[data-theme="dark"]) .headerQuote:hover,
+:global(html[data-theme="dark"]) .card:hover .arrow{background:var(--surface-raised)}
+:global(html[data-theme="dark"]) .primary{background:var(--form-action);color:var(--form-action-text)}
+:global(html[data-theme="dark"]) .primary:hover{background:var(--form-action-hover)}
+/* Keep the theme and locale controls on the same line at narrow widths. */
+@media(max-width:480px){.headerActions{gap:.3rem}.headerQuote{padding-inline:.6rem}}
+@media(max-width:405px){.headerQuote{display:none}}

@@ -8,7 +8,7 @@ const strings = {
   fr: { intent: "Je souhaite", choose: "Sélectionner", buy: "Acheter une matière", sell: "Vendre une matière", other: "Autre demande", name: "Nom", company: "Société", email: "E-mail professionnel", material: "Matière / qualité", qty: "Quantité", port: "Lieu de chargement ou port de destination", message: "Spécifications, délais ou questions", send: "Envoyer la demande", sending: "Envoi en cours…", success: "Merci, votre demande a été envoyée.", error: "Votre demande n’a pas pu être envoyée. Réessayez ou écrivez-nous directement.", emailUs: "Écrire à TOHIRE", usage: "Ces informations servent à répondre à votre demande." },
   ar: { intent: "أرغب في", choose: "اختر", buy: "شراء مادة", sell: "بيع مادة", other: "استفسار آخر", name: "الاسم", company: "الشركة", email: "البريد الإلكتروني للعمل", material: "المادة أو النوع", qty: "الكمية", port: "مكان التحميل أو ميناء الوصول", message: "المواصفات أو الموعد أو سؤالك", send: "إرسال الطلب", sending: "جارٍ الإرسال…", success: "شكرا، تم إرسال طلبك.", error: "لم يتم إرسال طلبك. حاول مرة أخرى أو راسلنا مباشرة.", emailUs: "راسل TOHIRE", usage: "نستخدم هذه المعلومات للرد على طلبك." }
 };
-const field = "mt-1 min-h-11 w-full rounded-md border border-[#aebdae] bg-[#fff] px-3 py-2 text-base text-[#172d26] placeholder:text-[#526359] focus:outline focus:outline-2 focus:outline-[#286548]";
+const field = "mt-1 min-h-11 w-full rounded-md border border-[var(--form-border)] bg-[var(--form-bg)] px-3 py-2 text-base text-[var(--form-text)] placeholder:text-[var(--form-placeholder)] focus:outline focus:outline-2 focus:outline-[var(--form-focus)]";
 
 export default function ContactForm({ lang = "en" }: { lang?: keyof typeof strings }) {
   const t = strings[lang];
@@ -54,7 +54,7 @@ export default function ContactForm({ lang = "en" }: { lang?: keyof typeof strin
   }
 
   return (
-    <form ref={formRef} onSubmit={submit} className="grid gap-4 text-sm font-medium text-[#172d26]" aria-busy={status === "sending"}>
+    <form ref={formRef} onSubmit={submit} className="grid gap-4 text-sm font-medium text-[var(--form-text)]" aria-busy={status === "sending"}>
       <div hidden><label>Website reference<input name="website_reference" tabIndex={-1} autoComplete="off" /></label></div>
       <label>{t.intent}
         <select className={field} name="intent" required defaultValue="">
@@ -73,8 +73,8 @@ export default function ContactForm({ lang = "en" }: { lang?: keyof typeof strin
       </div>
       <label>{t.port}<input name="port" className={field} maxLength={150} /></label>
       <label>{t.message} <span aria-hidden="true">*</span><textarea name="message" rows={4} className={field} required maxLength={3000} /></label>
-      <button type="submit" disabled={status === "sending"} className="min-h-11 justify-self-start rounded-md bg-[#173b2f] px-5 py-2 text-base font-semibold text-white hover:bg-[#255743] disabled:opacity-65">{status === "sending" ? t.sending : t.send}</button>
-      <p className="text-sm font-normal text-[#405248]">{t.usage}</p>
+      <button type="submit" disabled={status === "sending"} className="min-h-11 justify-self-start rounded-md bg-[var(--form-action)] px-5 py-2 text-base font-semibold text-[var(--form-action-text)] hover:bg-[var(--form-action-hover)] disabled:opacity-65">{status === "sending" ? t.sending : t.send}</button>
+      <p className="text-sm font-normal text-[var(--form-muted)]">{t.usage}</p>
       <div aria-live="polite">
         {status === "success" && <p>{t.success}</p>}
         {status === "error" && <p>{t.error} <a className="underline" href={fallback}>{t.emailUs}</a></p>}
