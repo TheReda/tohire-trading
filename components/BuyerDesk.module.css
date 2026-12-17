@@ -60,3 +60,9 @@
 :global(html[data-theme="dark"]) .workspace :focus-visible{outline-color:var(--form-focus)}
 :global(html[data-theme="dark"]) .mainButton{background:var(--form-action);color:var(--form-action-text)}
 :global(html[data-theme="dark"]) .mainButton:hover{background:var(--form-action-hover)}
+
+.fields fieldset,.delivery fieldset{min-inline-size:0}
+.delivery .inputs{grid-template-columns:1fr;gap:.7rem;margin-block:1rem .8rem}
+.delivery .mainButton{width:100%;justify-content:center;text-align:center}
+.delivery .mainButton:disabled{opacity:.65;cursor:wait}
+.sent{padding:.7rem .85rem;border:1px solid var(--theme-border);border-radius:.45rem;font-weight:700}

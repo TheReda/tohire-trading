@@ -8,8 +8,9 @@ export const dynamic = "force-dynamic";
 
 const schema = z.object({
   website_reference: z.string().max(500).optional().default(""),
+  source: z.enum(["contact", "quote"]).optional().default("contact"),
   intent: z.enum(["buy", "sell", "other"]).optional().default("other"),
-  name: z.string().trim().min(1).max(120),
+  name: z.string().trim().max(120).optional().default(""),
   company: z.string().trim().max(160).optional().default(""),
   email: z.string().trim().max(254).email(),
   phone: z.string().trim().max(80).optional().default(""),
@@ -40,17 +41,27 @@ export async function POST(req: Request) {
     const parsed = schema.safeParse(await req.json().catch(() => null));
     if (!parsed.success) return NextResponse.json({ ok: false }, { status: 400 });
     const data = parsed.data;
+    const quote = data.source === "quote";
+    if (quote ? data.intent !== "buy" || !data.grade || !data.qty || !data.port : !data.name) {
+      return NextResponse.json({ ok: false }, { status: 400 });
+    }
 
     // Drop unsolicited browser-origin submissions and simple form bots.
     const origin = req.headers.get("origin");
-    if (origin && origin !== new URL(req.url).origin) {
+    if ((quote && !origin) || (origin && origin !== new URL(req.url).origin)) {
       return NextResponse.json({ ok: false }, { status: 403 });
     }
     if (data.website_reference.trim()) return NextResponse.json({ ok: true });
 
-    const subject = `[TOHIRE website] ${data.intent.toUpperCase()} enquiry`;
+    const subject = quote ? "[TOHIRE website] Quote request" : `[TOHIRE website] ${data.intent.toUpperCase()} enquiry`;
 
-    const lines = [
+    const lines = (quote ? [
+      "New quote request from the buyer desk",
+      `Work email: ${data.email}`,
+      ...(data.company ? [`Company: ${data.company}`] : []),
+      "",
+      data.message,
+    ] : [
       `Enquiry: ${data.intent}`,
       `Name: ${data.name}`,
       `Company: ${data.company}`,
@@ -63,9 +74,9 @@ export async function POST(req: Request) {
       `Incoterm: ${data.incoterm}`,
       `Port: ${data.port}`,
       `Message: ${data.message}`,
-    ].join("\n");
+    ]).join("\n");
 
-    const html = renderHtml("New website contact", htmlEscape(lines).replace(/\n/g, "<br/>"));
+    const html = renderHtml(quote ? "New quote request" : "New website contact", htmlEscape(lines).replace(/\r?\n/g, "<br/>"));
     if (process.env.CONTACT_MAIL_PROVIDER?.trim().toLowerCase() === "resend") {
       const key = process.env.RESEND_API_KEY?.trim();
       if (!key) {
@@ -76,6 +87,9 @@ export async function POST(req: Request) {
       console.info("TOHIRE contact: Resend accepted", { id });
       return NextResponse.json({ ok: true });
     }
+
+    // The new quote flow uses only the already configured Resend transport.
+    if (quote) return NextResponse.json({ ok: false }, { status: 503 });
 
     const host = process.env.SMTP_HOST?.trim();
     const user = process.env.SMTP_USER?.trim();
