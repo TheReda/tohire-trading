@@ -5,10 +5,10 @@ import styles from "./TradingHome.module.css";
 import { buyerUrls } from "./BuyerDesk";
 
 const data = {
-  occ: { code: "1.05", image: "occ.jpg", en: ["Old corrugated containers (OCC)", "Recovered corrugated boxes and sheets, sorted and prepared for shipment."], fr: ["Cartons ondulés usagés (OCC)", "Caisses et plaques de carton ondulé récupérées, triées et préparées pour l’expédition."], enPath: "/en/occ", frPath: "/fr/occ-carton-maroc" },
-  ncc: { code: "4.01", image: "shavings.jpg", en: ["New corrugated cuttings (NCC)", "Unused offcuts from corrugated board converting and production."], fr: ["Chutes neuves de carton ondulé (NCC)", "Chutes neuves issues de la production et de la transformation du carton ondulé."], enPath: "/en/shavings-ncc", frPath: "/fr/chutes-carton-ncc" },
-  mixed: { code: "1.02", image: "mixed.jpg", en: ["Sorted mixed paper and board", "Sorted mixtures of paper and board. The composition is confirmed for each lot."], fr: ["Papiers et cartons mélangés triés", "Mélanges de papiers et de cartons triés. La composition est confirmée pour chaque lot."], enPath: "/en/mixed-paper", frPath: "/fr/papiers-melanges" },
-  sop: { code: "2.05", image: "sop.jpg", en: ["Sorted office paper (SOP)", "Sorted office paper for mill supply. Packing and specifications are confirmed before shipment."], fr: ["Papiers de bureau triés (SOP)", "Papiers de bureau triés destinés aux papeteries. Le conditionnement et les spécifications sont confirmés avant expédition."], enPath: "/en/sop-office-paper", frPath: "/fr/papiers-bureau-tries" },
+  occ: { code: "1.05", image: "occ.webp", en: ["Old corrugated containers (OCC)", "Recovered corrugated boxes and sheets, sorted and prepared for shipment."], fr: ["Cartons ondulés usagés (OCC)", "Caisses et plaques de carton ondulé récupérées, triées et préparées pour l’expédition."], enPath: "/en/occ", frPath: "/fr/occ-carton-maroc" },
+  ncc: { code: "4.01", image: "ncc.webp", en: ["New corrugated cuttings (NCC)", "Unused offcuts from corrugated board converting and production."], fr: ["Chutes neuves de carton ondulé (NCC)", "Chutes neuves issues de la production et de la transformation du carton ondulé."], enPath: "/en/shavings-ncc", frPath: "/fr/chutes-carton-ncc" },
+  mixed: { code: "1.02", image: "mixed.webp", en: ["Sorted mixed paper and board", "Sorted mixtures of paper and board. The composition is confirmed for each lot."], fr: ["Papiers et cartons mélangés triés", "Mélanges de papiers et de cartons triés. La composition est confirmée pour chaque lot."], enPath: "/en/mixed-paper", frPath: "/fr/papiers-melanges" },
+  sop: { code: "2.05", image: "sop.webp", en: ["Sorted office paper (SOP)", "Sorted office paper for mill supply. Packing and specifications are confirmed before shipment."], fr: ["Papiers de bureau triés (SOP)", "Papiers de bureau triés destinés aux papeteries. Le conditionnement et les spécifications sont confirmés avant expédition."], enPath: "/en/sop-office-paper", frPath: "/fr/papiers-bureau-tries" },
 } as const;
 type Grade = keyof typeof data;
 type Lang = "en" | "fr";
@@ -40,7 +40,7 @@ export default function GradeDetail({ grade, lang }: { grade: Grade; lang: Lang 
           <p>{desc}</p>
           <div className={styles.actions}><Link className={styles.primary} href={`${buyerUrls[lang]}?grade=${grade}`}>{fr ? "Demander une cotation" : "Request a quotation"}</Link></div>
         </div>
-        <figure className={styles.heroPhoto}><Image src={"/images/grades/" + d.image} alt={title} fill priority sizes="(max-width: 820px) 100vw, 48vw" /></figure>
+        <figure className={styles.heroPhoto}><Image src={"/images/editorial/" + d.image} alt={(fr ? "Illustration : " : "Illustration: ") + title} fill priority sizes="(max-width: 820px) 100vw, 48vw" /><figcaption>{fr ? "Visuel d’illustration" : "Illustrative image"}</figcaption></figure>
       </div>
     </section>
     <section className={styles.section}>

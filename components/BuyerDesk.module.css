@@ -25,3 +25,6 @@
 .checklist a{display:block;width:fit-content;text-decoration:underline;text-underline-offset:.2em;margin-top:.8rem;font-weight:680}
 @media(max-width:780px){.workspace,.checklist ol{grid-template-columns:1fr}.wrap{width:calc(100% - 2rem)}}
 @media(max-width:470px){.inputs{grid-template-columns:1fr;gap:.74rem}}
+.hero{background:#f3f4ed;color:#202820;border-bottom:1px solid #e4e6de}
+.hero p{color:#35634d}.intro{color:#4c5750}
+.fields,.output{border-radius:1.05rem}.output{background:#eef3eb}.checklist{background:#f7f7f2}
