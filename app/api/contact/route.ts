@@ -6,17 +6,18 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const schema = z.object({
-  name: z.string().min(1),
-  company: z.string().optional().default(""),
-  email: z.string().email(),
-  phone: z.string().optional().default(""),
-  country: z.string().optional().default(""),
-  material: z.string().optional().default(""),
-  grade: z.string().optional().default(""),
-  qty: z.string().optional().default(""),
-  incoterm: z.string().optional().default(""),
-  port: z.string().optional().default(""),
-  message: z.string().min(1),
+  intent: z.enum(["buy", "sell", "other"]).optional().default("other"),
+  name: z.string().trim().min(1).max(120),
+  company: z.string().trim().max(160).optional().default(""),
+  email: z.string().trim().max(254).email(),
+  phone: z.string().trim().max(80).optional().default(""),
+  country: z.string().trim().max(100).optional().default(""),
+  material: z.string().trim().max(160).optional().default(""),
+  grade: z.string().trim().max(160).optional().default(""),
+  qty: z.string().trim().max(100).optional().default(""),
+  incoterm: z.string().trim().max(25).optional().default(""),
+  port: z.string().trim().max(150).optional().default(""),
+  message: z.string().trim().min(1).max(3000),
 });
 
 function htmlEscape(s: string) {
@@ -34,7 +35,9 @@ function renderHtml(title: string, body: string) {
 
 export async function POST(req: Request) {
   try {
-    const data = schema.parse(await req.json());
+    const parsed = schema.safeParse(await req.json().catch(() => null));
+    if (!parsed.success) return NextResponse.json({ ok: false }, { status: 400 });
+    const data = parsed.data;
 
     const tr = nodemailer.createTransport({
       host: process.env.SMTP_HOST,
@@ -46,9 +49,10 @@ export async function POST(req: Request) {
     const toAddr = process.env.MAIL_TO || "contact@tohiretrading.com";
     const fromAddr = process.env.MAIL_FROM || "ToHiRe TRADING MOROCCO <contact@tohiretrading.com>";
 
-    const subject = `[Contact] ${data.name} • ${data.material || "General"}${data.qty ? " ("+data.qty+")" : ""}`;
+    const subject = `[TOHIRE website] ${data.intent.toUpperCase()} enquiry`;
 
     const lines = [
+      `Enquiry: ${data.intent}`,
       `Name: ${data.name}`,
       `Company: ${data.company}`,
       `Email: ${data.email}`,
@@ -68,38 +72,11 @@ export async function POST(req: Request) {
       replyTo: data.email,
       subject,
       text: lines,
-      html: renderHtml("New website contact", lines.replace(/\n/g, "<br/>")),
-    });
-
-    const autoText = [
-      `Hello ${data.name},`,
-      ``,
-      `We received your message and will reply within one business day.`,
-      ``,
-      `Summary:`,
-      `Material: ${data.material}`,
-      `Grade: ${data.grade}`,
-      `Quantity: ${data.qty}`,
-      `Incoterm: ${data.incoterm}`,
-      `Port: ${data.port}`,
-      ``,
-      `Your message:`,
-      data.message,
-      ``,
-      `— ToHiRe Trading Morocco`,
-      `contact@tohiretrading.com`,
-    ].join("\n");
-
-    await tr.sendMail({
-      from: fromAddr,
-      to: data.email,
-      subject: "We received your message — ToHiRe Trading Morocco",
-      text: autoText,
-      html: renderHtml("We received your message", autoText.replace(/\n/g, "<br/>")),
+      html: renderHtml("New website contact", htmlEscape(lines).replace(/\n/g, "<br/>")),
     });
 
     return NextResponse.json({ ok: true });
-  } catch (e: any) {
-    return NextResponse.json({ ok: false, error: e?.message || "Server error" }, { status: 400 });
+  } catch {
+    return NextResponse.json({ ok: false }, { status: 502 });
   }
 }

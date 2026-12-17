@@ -4,20 +4,20 @@ import RelatedMaterials from "../../../components/RelatedMaterials";
 export const metadata = {
   title: "Wastepaper Morocco (OCC) • EN643 Export • ToHiRe Trading Morocco",
   description: "Buy or sell EN643 wastepaper from Morocco (OCC 1.05, Mixed Paper 1.02, SOP 2.05). Fast decisions, compliant export, Europe • Africa • Asia.",
-  alternates: { canonical: "https://tohiretrading.com/en/wastepaper-morocco", languages: { "en": "https://tohiretrading.com/en/wastepaper-morocco" } },
+  alternates: { canonical: "https://www.tohiretrading.com/en/wastepaper-morocco", languages: { "en": "https://www.tohiretrading.com/en/wastepaper-morocco" } },
   openGraph: {
     title: "Wastepaper Morocco (OCC) • EN643 Export • ToHiRe Trading Morocco",
     description: "Buy or sell EN643 wastepaper from Morocco (OCC 1.05, Mixed Paper 1.02, SOP 2.05). Fast decisions, compliant export, Europe • Africa • Asia.",
-    url: "https://tohiretrading.com/en/wastepaper-morocco",
+    url: "https://www.tohiretrading.com/en/wastepaper-morocco",
     siteName: "ToHiRe Trading Morocco",
-    images: ["https://tohiretrading.com/og.png"],
+    images: ["https://www.tohiretrading.com/og.png"],
     type: "website"
   },
   twitter: {
     card: "summary_large_image",
     title: "Wastepaper Morocco (OCC) • EN643 Export • ToHiRe Trading Morocco",
     description: "Buy or sell EN643 wastepaper from Morocco (OCC 1.05, Mixed Paper 1.02, SOP 2.05). Fast decisions, compliant export, Europe • Africa • Asia.",
-    images: ["https://tohiretrading.com/og.png"]
+    images: ["https://www.tohiretrading.com/og.png"]
   }
 };
 import Link from "next/link";
@@ -26,10 +26,10 @@ export default function Page() {
   return (
     
       <main className="max-w-3xl mx-auto px-4 py-14">
-      <BreadcrumbsLd items={[{name:"Home",url:"https://tohiretrading.com/"},{name:"Materials",url:"https://tohiretrading.com/#materials"},{name:"Wastepaper Morocco (EN643 export)",url:"https://tohiretrading.com/en/wastepaper-morocco"}]} />
+      <BreadcrumbsLd items={[{name:"Home",url:"https://www.tohiretrading.com/"},{name:"Materials",url:"https://www.tohiretrading.com/#materials"},{name:"Wastepaper Morocco (EN643 export)",url:"https://www.tohiretrading.com/en/wastepaper-morocco"}]} />
 
       <Breadcrumbs items={[{name: "Home", href: "/"}, {name: "Materials", href: "/#materials"}]} />
-      <BreadcrumbsLd items={[{name:"Home",url:"https://tohiretrading.com/"},{name:"Materials",url:"https://tohiretrading.com/#materials"},{name:"Wastepaper Morocco (EN643 export)",url:"https://tohiretrading.com/en/wastepaper-morocco"}]} />
+      <BreadcrumbsLd items={[{name:"Home",url:"https://www.tohiretrading.com/"},{name:"Materials",url:"https://www.tohiretrading.com/#materials"},{name:"Wastepaper Morocco (EN643 export)",url:"https://www.tohiretrading.com/en/wastepaper-morocco"}]} />
 
       <Breadcrumbs items={[{name: "Home", href: "/"}, {name: "Materials", href: "/#materials"}]} />
       <h1 className="text-3xl font-bold">Wastepaper Trading in Morocco</h1>

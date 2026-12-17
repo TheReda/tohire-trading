@@ -1,30 +1,20 @@
 import type { MetadataRoute } from "next";
 
-const base = "https://tohiretrading.com";
-
-const routes = [
-  "/",
-  "/en/occ",
-  "/en/mixed-paper",
-  "/en/sop-office-paper",
-  "/en/shavings-ncc",
-  "/en/wastepaper-morocco",
-  "/fr/occ-carton-maroc",
-  "/fr/papiers-melanges"
-];
+const base = "https://www.tohiretrading.com";
+const paired = [
+  ["/", "/fr"],
+  ["/en/occ", "/fr/occ-carton-maroc"],
+  ["/en/mixed-paper", "/fr/papiers-melanges"],
+  ["/en/shavings-ncc", "/fr/chutes-carton-ncc"],
+  ["/en/sop-office-paper", "/fr/papiers-bureau-tries"],
+] as const;
+const single = ["/en/wastepaper-morocco", "/en643"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  return routes.map((path) => ({
-    url: `${base}${path}`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: path === "/" ? 1 : 0.7,
-    alternates: {
-      languages: {
-        en: `${base}${path.replace(/^\/fr/, "/en").replace(/^\/$/, "/")}`,
-        fr: `${base}${path.replace(/^\/en/, "/fr").replace(/^\/$/, "/")}`
-      }
-    }
-  }));
+  return [
+    ...paired.flatMap(([en, fr]) => [en, fr].map(path => ({
+      url: base + path, alternates: { languages: { en: base + en, fr: base + fr } },
+    }))),
+    ...single.map(path => ({ url: base + path })),
+  ];
 }
