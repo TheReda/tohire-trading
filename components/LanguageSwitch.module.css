@@ -1,0 +1,4 @@
+.switcher{display:inline-flex!important;gap:0!important;white-space:nowrap;align-items:center;color:#1a4939;font-size:.83rem;font-weight:720}
+.switcher a{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding-inline:.38rem}
+.switcher a[aria-current]{text-decoration:underline;text-underline-offset:.3rem}
+@media(max-width:420px){.switcher a{padding-inline:.26rem}}

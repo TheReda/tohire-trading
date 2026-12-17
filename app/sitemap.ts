@@ -1,22 +1,13 @@
 import type { MetadataRoute } from "next";
+import { gradeUrls, homeUrls, millUrls, quoteUrls } from "../lib/site-locales";
 
 const base = "https://www.tohiretrading.com";
-const paired = [
-  ["/", "/fr"],
-  ["/en/occ", "/fr/occ-carton-maroc"],
-  ["/en/mixed-paper", "/fr/papiers-melanges"],
-  ["/en/shavings-ncc", "/fr/chutes-carton-ncc"],
-  ["/en/sop-office-paper", "/fr/papiers-bureau-tries"],
-  ["/en/wastepaper-morocco", "/fr/achat-papier-recycle-maroc"],
-  ["/en/recovered-paper-quote", "/fr/cotation-papier-recuperation"],
-] as const;
-const single = ["/en643"];
-
 export default function sitemap(): MetadataRoute.Sitemap {
+  const families = [homeUrls, ...Object.values(gradeUrls), millUrls, quoteUrls];
   return [
-    ...paired.flatMap(([en, fr]) => [en, fr].map(path => ({
-      url: base + path, alternates: { languages: { en: base + en, fr: base + fr } },
+    ...families.flatMap(({ en, fr, ar }) => [en, fr, ar].map(path => ({
+      url: base + path, alternates: { languages: { en: base + en, fr: base + fr, ar: base + ar } },
     }))),
-    ...single.map(path => ({ url: base + path })),
+    { url: base + "/en643" },
   ];
 }

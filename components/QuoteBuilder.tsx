@@ -17,6 +17,12 @@ const labels = {
     submit: "Générer ma demande", subject: "Demande de cotation papier de récupération", email: "Ouvrir un e-mail à TOHIRE", copy: "Copier la demande", download: "Télécharger (.txt)", copied: "Demande copiée.", notCopied: "Sélectionnez et copiez le texte ci-dessous, ou téléchargez la demande.", changed: "Vous avez modifié des champs. Générez à nouveau la demande pour inclure vos changements.", example: "Charger un exemple", exampleNote: "Exemple indicatif : ni stock, ni prix, ni offre de transport.", terms: "Ceci est une demande, pas une offre. Les données restent sur cette page, sauf si vous les copiez, les téléchargez ou ouvrez votre messagerie.", emailAlt: "Dans votre messagerie, ajoutez votre nom, votre société et les pièces jointes, puis envoyez.", qtyNote: "Pour un programme régulier, indiquez le tonnage mensuel.",
     gradeNames: ["OCC · carton ondulé", "NCC · chutes neuves de carton", "Papiers et cartons mélangés", "SOP · papiers de bureau triés"], exampleWindow: "Prochain départ disponible", exampleNotes: "Merci de confirmer les dimensions des balles, la méthode de mesure de l’humidité et les photos au chargement.",
   },
+  ar: {
+    fields: "تفاصيل الشحنة", preview: "طلب عرض السعر", placeholder: "املأ الحقول المطلوبة ثم اضغط على «إعداد الطلب». لن يرسل شيء تلقائيا.", required: "الحقول التي تحمل علامة * مطلوبة.",
+    grade: "نوع المادة", tonnage: "الكمية (طن متري)", port: "الوجهة أو الميناء المحدد", incoterm: "شروط التسليم المفضلة (Incoterm)", window: "فترة التحميل المطلوبة", cadence: "نوع الطلب", notes: "متطلبات المصنع", otherGrade: "نوع آخر / حسب مواصفات المصنع", gradePrompt: "اختر نوع المادة", undecided: "يحدد لاحقا", one: "شحنة تجريبية", regular: "طلب منتظم", spot: "طلب لمرة واحدة", portHint: "مثال: غمليك، تركيا", windowHint: "مثال: النصف الأول من مارس", notesHint: "حدود الرطوبة والشوائب، طريقة تجهيز البالات، الفحص أو الوثائق.",
+    submit: "إعداد الطلب", subject: "طلب عرض سعر للورق المسترجع", email: "فتح رسالة إلى TOHIRE", copy: "نسخ الطلب", download: "تنزيل الطلب (.txt)", copied: "تم نسخ الطلب.", notCopied: "حدد النص وانسخه أو نزّل الطلب.", changed: "تم تعديل البيانات. أعد إعداد الطلب لتضمين التعديلات.", example: "تعبئة مثال", exampleNote: "هذا مثال للتوضيح، وليس بضاعة متاحة أو عرض سعر أو شحن.", terms: "هذا طلب وليس عرض سعر. تبقى بياناتك في هذه الصفحة ما لم تنسخها أو تنزّلها أو تفتحها في بريدك.", emailAlt: "أضف اسمك واسم شركتك وأي وثائق في بريدك قبل الإرسال.", qtyNote: "للطلبات المنتظمة، اذكر الكمية الشهرية.",
+    gradeNames: ["OCC · كرتون مموج مستعمل", "NCC · قصاصات كرتون جديدة", "ورق وكرتون مختلط", "SOP · ورق مكاتب مفروز"], exampleWindow: "أقرب موعد شحن متاح", exampleNotes: "يرجى تأكيد مقاسات البالات وطريقة قياس الرطوبة وإمكانية توفير صور التحميل.",
+  },
 };
 const grades = ["occ", "ncc", "mixed", "sop", "other"];
 
@@ -55,7 +61,7 @@ export default function QuoteBuilder({ lang }: { lang: keyof typeof labels }) {
     const g = grades.indexOf(read("grade"));
     if (g < 0) return;
     const kind = read("cadence");
-    const unit = kind === "regular" ? (lang === "fr" ? "t/mois" : "t/month") : "t";
+    const unit = kind === "regular" ? (lang === "ar" ? "طن/شهر" : lang === "fr" ? "t/mois" : "t/month") : lang === "ar" ? "طن" : "t";
     const lines = [
       [t.grade, t.gradeNames[g] || t.otherGrade],
       [t.cadence, kind === "trial" ? t.one : kind === "regular" ? t.regular : kind === "spot" ? t.spot : ""],
@@ -71,7 +77,7 @@ export default function QuoteBuilder({ lang }: { lang: keyof typeof labels }) {
 
   function loadExample() {
     if (!form.current) return;
-    const values = { grade: "occ", cadence: "trial", tonnage: "100", port: t.portHint.replace(/^(e\.g\.|Ex\.)\s*/, ""), incoterm: "CFR", window: t.exampleWindow, notes: t.exampleNotes };
+    const values = { grade: "occ", cadence: "trial", tonnage: "100", port: t.portHint.replace(/^(e\.g\.|Ex\.|مثال:)\s*/, ""), incoterm: "CFR", window: t.exampleWindow, notes: t.exampleNotes };
     for (const [key, value] of Object.entries(values)) {
       const field = form.current.elements.namedItem(key);
       if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement) {
@@ -98,7 +104,7 @@ export default function QuoteBuilder({ lang }: { lang: keyof typeof labels }) {
       <h2>{t.fields}</h2><p>{t.required}</p>
       <div className={s.inputs}>
         <label>{t.grade} *<select name="grade" required defaultValue=""><option value="" disabled>{t.gradePrompt}</option>{grades.map((g,i) => <option key={g} value={g}>{t.gradeNames[i] || t.otherGrade}</option>)}</select></label>
-        <label>{t.tonnage} *<input name="tonnage" type="number" inputMode="decimal" min="0.1" max="1000000" step="0.1" aria-describedby="quote-quantity-hint" required/><small id="quote-quantity-hint">{t.qtyNote}</small></label>
+        <label>{t.tonnage} *<input name="tonnage" type="number" dir="ltr" inputMode="decimal" min="0.1" max="1000000" step="0.1" aria-describedby="quote-quantity-hint" required/><small id="quote-quantity-hint">{t.qtyNote}</small></label>
         <label>{t.port} *<input name="port" required maxLength={100} placeholder={t.portHint}/></label>
         <label>{t.incoterm}<select name="incoterm" defaultValue=""><option value="">{t.undecided}</option><option>FOB</option><option>CFR</option><option>CIF</option><option>FCA</option></select></label>
         <label>{t.cadence}<select name="cadence" defaultValue=""><option value="">{t.undecided}</option><option value="trial">{t.one}</option><option value="regular">{t.regular}</option><option value="spot">{t.spot}</option></select></label>
