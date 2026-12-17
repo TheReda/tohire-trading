@@ -5,11 +5,12 @@ import type { FormEvent } from "react";
 
 const strings = {
   en: { intent: "I want to", choose: "Select", buy: "Buy material", sell: "Sell material", other: "Other enquiry", name: "Name", company: "Company", email: "Work email", material: "Material / grade", qty: "Quantity", port: "Loading location or destination port", message: "Your specifications, timing or questions", send: "Send enquiry", sending: "Sending…", success: "Thanks. Your enquiry has been sent.", error: "Your enquiry could not be sent. Please try again or email us directly.", emailUs: "Email TOHIRE", usage: "We use these details to reply to your enquiry." },
-  fr: { intent: "Je souhaite", choose: "Sélectionner", buy: "Acheter une matière", sell: "Vendre une matière", other: "Autre demande", name: "Nom", company: "Société", email: "E-mail professionnel", material: "Matière / qualité", qty: "Quantité", port: "Lieu de chargement ou port de destination", message: "Spécifications, délais ou questions", send: "Envoyer la demande", sending: "Envoi en cours…", success: "Merci, votre demande a été envoyée.", error: "Votre demande n’a pas pu être envoyée. Réessayez ou écrivez-nous directement.", emailUs: "Écrire à TOHIRE", usage: "Ces informations servent à répondre à votre demande." }
+  fr: { intent: "Je souhaite", choose: "Sélectionner", buy: "Acheter une matière", sell: "Vendre une matière", other: "Autre demande", name: "Nom", company: "Société", email: "E-mail professionnel", material: "Matière / qualité", qty: "Quantité", port: "Lieu de chargement ou port de destination", message: "Spécifications, délais ou questions", send: "Envoyer la demande", sending: "Envoi en cours…", success: "Merci, votre demande a été envoyée.", error: "Votre demande n’a pas pu être envoyée. Réessayez ou écrivez-nous directement.", emailUs: "Écrire à TOHIRE", usage: "Ces informations servent à répondre à votre demande." },
+  ar: { intent: "أرغب في", choose: "اختر", buy: "شراء مادة", sell: "بيع مادة", other: "استفسار آخر", name: "الاسم", company: "الشركة", email: "البريد الإلكتروني للعمل", material: "المادة أو النوع", qty: "الكمية", port: "مكان التحميل أو ميناء الوصول", message: "المواصفات أو الموعد أو سؤالك", send: "إرسال الطلب", sending: "جارٍ الإرسال…", success: "شكرا، تم إرسال طلبك.", error: "لم يتم إرسال طلبك. حاول مرة أخرى أو راسلنا مباشرة.", emailUs: "راسل TOHIRE", usage: "نستخدم هذه المعلومات للرد على طلبك." }
 };
 const field = "mt-1 min-h-11 w-full rounded-md border border-[#aebdae] bg-[#fff] px-3 py-2 text-base text-[#172d26] placeholder:text-[#526359] focus:outline focus:outline-2 focus:outline-[#286548]";
 
-export default function ContactForm({ lang = "en" }: { lang?: "en" | "fr" }) {
+export default function ContactForm({ lang = "en" }: { lang?: keyof typeof strings }) {
   const t = strings[lang];
   const formRef = useRef<HTMLFormElement>(null);
   useEffect(() => {
@@ -47,7 +48,7 @@ export default function ContactForm({ lang = "en" }: { lang?: "en" | "fr" }) {
         const value = key === "intent" ? (intents[raw as keyof typeof intents] || raw) : raw;
         return value ? `${labels[i]}: ${value}` : "";
       }).filter(Boolean).join("\n");
-      setFallback(`mailto:contact@tohiretrading.com?subject=${encodeURIComponent(lang === "fr" ? "Demande commerciale TOHIRE" : "TOHIRE trade enquiry")}&body=${encodeURIComponent(body)}`);
+      setFallback(`mailto:contact@tohiretrading.com?subject=${encodeURIComponent(lang === "ar" ? "استفسار تجاري إلى TOHIRE" : lang === "fr" ? "Demande commerciale TOHIRE" : "TOHIRE trade enquiry")}&body=${encodeURIComponent(body)}`);
       setStatus("error");
     }
   }
@@ -64,10 +65,10 @@ export default function ContactForm({ lang = "en" }: { lang?: "en" | "fr" }) {
         <label>{t.name} <span aria-hidden="true">*</span><input name="name" autoComplete="name" className={field} required maxLength={120} /></label>
         <label>{t.company}<input name="company" autoComplete="organization" className={field} maxLength={160} /></label>
       </div>
-      <label>{t.email} <span aria-hidden="true">*</span><input type="email" name="email" autoComplete="email" className={field} required maxLength={254} /></label>
+      <label>{t.email} <span aria-hidden="true">*</span><input type="email" name="email" dir="ltr" autoComplete="email" className={field} required maxLength={254} /></label>
       <div className="grid gap-4 sm:grid-cols-2">
         <label>{t.material}<input name="material" className={field} placeholder="OCC, NCC…" maxLength={160} /></label>
-        <label>{t.qty}<input name="qty" className={field} placeholder="500 t" maxLength={100} /></label>
+        <label>{t.qty}<input name="qty" className={field} placeholder={lang === "ar" ? "500 طن" : "500 t"} maxLength={100} /></label>
       </div>
       <label>{t.port}<input name="port" className={field} maxLength={150} /></label>
       <label>{t.message} <span aria-hidden="true">*</span><textarea name="message" rows={4} className={field} required maxLength={3000} /></label>

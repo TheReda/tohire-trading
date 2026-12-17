@@ -4,7 +4,7 @@ import Script from "next/script";
 
 const id = process.env.NEXT_PUBLIC_GA_ID?.trim();
 const enabled = Boolean(id && /^G-[A-Z0-9]+$/.test(id) && id !== "G-XXXXXXX");
-export default function AnalyticsConsent({ lang }: { lang: "en" | "fr" }) {
+export default function AnalyticsConsent({ lang }: { lang: "en" | "fr" | "ar" }) {
   const [choice, setChoice] = useState<"unknown" | "accepted" | "declined" | null>(null);
   const fr = lang === "fr";
   useEffect(() => {
@@ -23,11 +23,11 @@ export default function AnalyticsConsent({ lang }: { lang: "en" | "fr" }) {
     <Script id="tohire-analytics" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(id)});`}</Script>
   </>;
   if (choice !== "unknown") return null;
-  return <aside aria-label={fr ? "Mesure d’audience" : "Analytics consent"} className="fixed bottom-3 inset-x-3 z-40 mx-auto max-w-lg rounded-lg border border-[#b4c1b3] bg-[#f6f5ee] p-4 text-[#172d26] shadow-lg">
-    <p>{fr ? "Autoriser les cookies de mesure d’audience ?" : "Allow analytics cookies?"}</p>
+  return <aside aria-label={lang === "ar" ? "قياس زيارات الموقع" : fr ? "Mesure d’audience" : "Analytics consent"} className="fixed bottom-3 inset-x-3 z-40 mx-auto max-w-lg rounded-lg border border-[#b4c1b3] bg-[#f6f5ee] p-4 text-[#172d26] shadow-lg">
+    <p>{lang === "ar" ? "هل تسمح بملفات تعريف الارتباط لقياس زيارات الموقع؟" : fr ? "Autoriser les cookies de mesure d’audience ?" : "Allow analytics cookies?"}</p>
     <div className="mt-2 flex flex-wrap gap-3">
-      <button className="rounded border border-[#173b2f] px-3 py-2" onClick={() => choose("declined")}>{fr ? "Refuser" : "Decline"}</button>
-      <button className="rounded border border-[#173b2f] px-3 py-2" onClick={() => choose("accepted")}>{fr ? "Autoriser" : "Allow"}</button>
+      <button className="rounded border border-[#173b2f] px-3 py-2" onClick={() => choose("declined")}>{lang === "ar" ? "رفض" : fr ? "Refuser" : "Decline"}</button>
+      <button className="rounded border border-[#173b2f] px-3 py-2" onClick={() => choose("accepted")}>{lang === "ar" ? "سماح" : fr ? "Autoriser" : "Allow"}</button>
     </div>
   </aside>;
 }

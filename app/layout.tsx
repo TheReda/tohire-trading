@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.tohiretrading.com"),
   title: { default: "Recovered Paper Trading in Morocco | TOHIRE", template: "%s | TOHIRE" },
   description: "TOHIRE Trading Morocco connects recovered paper suppliers and mills. OCC, NCC, mixed paper and export logistics from Casablanca.",
-  alternates: { canonical: "/", languages: { en: "/", fr: "/fr", "x-default": "/" } },
+  alternates: { canonical: "/", languages: { en: "/", fr: "/fr", ar: "/ar", "x-default": "/" } },
   openGraph: { url: "/", siteName: "TOHIRE Trading Morocco", locale: "en_GB", title: "Recovered Paper Trading in Morocco | TOHIRE", description: "Recovered paper sourcing and export logistics from Casablanca.", images: ["/opengraph-image"], type: "website" },
   twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
 };

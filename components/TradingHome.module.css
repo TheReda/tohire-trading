@@ -76,3 +76,6 @@
 .services,.resources{background:#eef3eb}
 .footer{background:#f7f7f2;color:#202820;border-top:1px solid var(--line)}.footer p{color:#44524a}
 .form{background:#fafbf8;border-radius:1.05rem}
+.site[dir=rtl]{font-family:Tahoma,"Noto Sans Arabic",Arial,sans-serif}
+.site[dir=rtl] h1,.site[dir=rtl] h2,.site[dir=rtl] h3,.site[dir=rtl] .eyebrow,.site[dir=rtl] .kicker{letter-spacing:normal}
+.site[dir=rtl] h1,.site[dir=rtl] h2{line-height:1.22}

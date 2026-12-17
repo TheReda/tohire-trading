@@ -2,15 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import styles from "./TradingHome.module.css";
-import { buyerUrls } from "./BuyerDesk";
+import { direction, homeUrls, millUrls, quoteUrls as buyerUrls, gradeUrls, locale, type Lang } from "../lib/site-locales";
+import LanguageSwitch from "./LanguageSwitch";
+import DocumentLocale from "./DocumentLocale";
 
-const enUrl = "/en/wastepaper-morocco";
-const frUrl = "/fr/achat-papier-recycle-maroc";
 const grades = [
-  { en: "OCC 1.05: recovered corrugated boxes", fr: "OCC 1.05 : cartons ondulés récupérés", enPath: "/en/occ", frPath: "/fr/occ-carton-maroc" },
-  { en: "NCC 4.01: new corrugated cuttings", fr: "NCC 4.01 : chutes neuves de carton ondulé", enPath: "/en/shavings-ncc", frPath: "/fr/chutes-carton-ncc" },
-  { en: "1.02: sorted mixed paper and board", fr: "1.02 : papiers et cartons mélangés triés", enPath: "/en/mixed-paper", frPath: "/fr/papiers-melanges" },
-  { en: "SOP 2.05: sorted office paper", fr: "SOP 2.05 : papiers de bureau triés", enPath: "/en/sop-office-paper", frPath: "/fr/papiers-bureau-tries" },
+  { en: "OCC 1.05: recovered corrugated boxes", fr: "OCC 1.05 : cartons ondulés récupérés", ar: "كرتون مموج مستعمل (OCC 1.05)", urls: gradeUrls.occ },
+  { en: "NCC 4.01: new corrugated cuttings", fr: "NCC 4.01 : chutes neuves de carton ondulé", ar: "قصاصات كرتون جديدة (NCC 4.01)", urls: gradeUrls.ncc },
+  { en: "1.02: sorted mixed paper and board", fr: "1.02 : papiers et cartons mélangés triés", ar: "ورق وكرتون مختلط بعد الفرز (1.02)", urls: gradeUrls.mixed },
+  { en: "SOP 2.05: sorted office paper", fr: "SOP 2.05 : papiers de bureau triés", ar: "ورق مكاتب مفروز (SOP 2.05)", urls: gradeUrls.sop },
 ] as const;
 const content = {
   en: {
@@ -53,24 +53,46 @@ const content = {
       ["Que peut-on confirmer avant le chargement ?", "Nous convenons de la qualité, de l’état du lot, du conditionnement et des documents avant la réservation. Précisez si votre papeterie demande des photos ou un rapport d’inspection."],
     ],
   },
+  ar: {
+    title: "شراء الورق والكرتون المسترجع من المغرب",
+    description: "توريد الورق والكرتون المسترجع إلى مصانع الورق، مع تنسيق المواصفات والشحن ووثائق التصدير.",
+    heading: "ورق وكرتون مسترجع من المغرب لمصانع الورق",
+    label: "لمصانع الورق والمشترين",
+    intro: "تساعدك TOHIRE من الدار البيضاء على شراء الورق والكرتون في بالات. حدد النوع والوجهة، وسنؤكد المواصفات والتوفر وخيارات الشحن للشحنة المقترحة.",
+    quote: "اطلب عرض سعر", all: "عرض المواد", gradeTitle: "اختر النوع المناسب لمصنعك",
+    detail: "ما المعلومات اللازمة لطلب عرض سعر؟",
+    cards: [
+      ["النوع والمواصفات", "اذكر مرجع EN 643 أو مواصفات مصنعك، بما فيها حدود الرطوبة والشوائب إذا كانت مطلوبة."],
+      ["الكمية والموعد", "حدد كمية الشحنة التجريبية أو الكمية الشهرية وفترة التحميل المطلوبة. نؤكد التوفر لكل طلب."],
+      ["الوجهة وشروط التسليم", "حدد ميناء الوصول وشروط التسليم المفضلة. نناقش FOB أو CFR أو CIF حسب الشحنة."],
+    ],
+    faqTitle: "أسئلة قبل الشحن",
+    faq: [
+      ["هل يمكن البدء بشحنة تجريبية؟", "اذكر الكمية وفترة التحميل. سنؤكد إن كانت هناك شحنة مناسبة."],
+      ["ما موانئ التحميل؟", "ندرس الشحن من الدار البيضاء أو طنجة المتوسط بحسب مكان التحميل ومواعيد الإبحار والوجهة."],
+      ["ما الذي نتفق عليه قبل التحميل؟", "نتفق على النوع وحالة البضاعة والتعبئة والوثائق قبل الحجز. أخبرنا إذا كنت تحتاج إلى صور أو تقرير فحص."],
+    ],
+  },
 };
 
-export function millMetadata(lang: "en" | "fr"): Metadata {
+export function millMetadata(lang: Lang): Metadata {
   const { title, description } = content[lang];
-  const url = lang === "fr" ? frUrl : enUrl;
-  return { title, description, alternates: { canonical: url, languages: { en: enUrl, fr: frUrl } }, openGraph: { title, description, url, images: ["/opengraph-image"], locale: lang === "fr" ? "fr_MA" : "en_GB" }, twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] } };
+  const url = millUrls[lang];
+  return { title, description, alternates: { canonical: url, languages: millUrls }, openGraph: { title, description, url, images: ["/opengraph-image"], locale: locale[lang] }, twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] } };
 }
 
-export default function MillLanding({ lang }: { lang: "en" | "fr" }) {
+export default function MillLanding({ lang }: { lang: Lang }) {
   const t = content[lang];
   const fr = lang === "fr";
-  const home = fr ? "/fr" : "/";
+  const ar = lang === "ar";
+  const home = homeUrls[lang];
   const quote = buyerUrls[lang];
-  return <main className={styles.site} lang={lang}>
+  return <main className={styles.site} lang={lang} dir={direction(lang)}>
+    <DocumentLocale lang={lang} />
     <header className={styles.header}>
       <div className={styles.headerInner}>
-        <Link className={styles.brand} href={home}><span><strong>TOHIRE</strong><small>TRADING MOROCCO</small></span></Link>
-        <div className={styles.headerActions}><Link className={styles.language} href={fr ? enUrl : frUrl} hrefLang={fr ? "en" : "fr"}>{fr ? "EN" : "FR"}</Link><Link className={styles.headerContact} href={quote}>Contact</Link></div>
+        <Link className={styles.brand} href={home}><span dir="ltr"><strong>TOHIRE</strong><small>TRADING MOROCCO</small></span></Link>
+        <LanguageSwitch lang={lang} urls={millUrls} />
       </div>
     </header>
     <section className={styles.hero}>
@@ -81,12 +103,12 @@ export default function MillLanding({ lang }: { lang: "en" | "fr" }) {
           <p>{t.intro}</p>
           <div className={styles.actions}><Link className={styles.primary} href={quote}>{t.quote}</Link><a className={styles.secondary} href="#grades">{t.all}</a></div>
         </div>
-        <figure className={styles.heroPhoto}><Image src="/images/editorial/hero.webp" fill priority sizes="(max-width: 820px) 100vw, 48vw" alt={fr ? "Illustration de carton ondulé en balles" : "Illustration of baled corrugated board"} /><figcaption>{fr ? "Visuel d’illustration" : "Illustrative image"}</figcaption></figure>
+        <figure className={styles.heroPhoto}><Image src="/images/editorial/hero.webp" fill priority sizes="(max-width: 820px) 100vw, 48vw" alt={ar ? "صورة توضيحية لبالات كرتون مموج" : fr ? "Illustration de carton ondulé en balles" : "Illustration of baled corrugated board"} /><figcaption>{ar ? "صورة توضيحية" : fr ? "Visuel d’illustration" : "Illustrative image"}</figcaption></figure>
       </div>
     </section>
     <section className={styles.section} id="grades">
       <h2>{t.gradeTitle}</h2>
-      <div className={styles.resourceLinks}>{grades.map(g => <Link key={g.enPath} href={fr ? g.frPath : g.enPath}>{g[lang]}</Link>)}</div>
+      <div className={styles.resourceLinks}>{grades.map(g => <Link key={g.urls.en} href={g.urls[lang]}>{g[lang]}</Link>)}</div>
     </section>
     <section className={styles.services}><div className={styles.section}>
       <h2>{t.detail}</h2>
@@ -97,6 +119,6 @@ export default function MillLanding({ lang }: { lang: "en" | "fr" }) {
       <div className={styles.millFaq}>{t.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
       <div className={styles.actions}><Link className={styles.headerContact + " font-semibold"} href={quote}>{t.quote}</Link></div>
     </section>
-    <footer className={styles.footer}><div className={styles.footerInner}><strong>TOHIRE TRADING MOROCCO SARL</strong><p>Casablanca, {fr ? "Maroc" : "Morocco"}</p><a href="mailto:contact@tohiretrading.com">contact@tohiretrading.com</a></div></footer>
+    <footer className={styles.footer}><div className={styles.footerInner}><strong>TOHIRE TRADING MOROCCO SARL</strong><p>{ar ? "الدار البيضاء، المغرب" : fr ? "Casablanca, Maroc" : "Casablanca, Morocco"}</p><a href="mailto:contact@tohiretrading.com">contact@tohiretrading.com</a></div></footer>
   </main>;
 }

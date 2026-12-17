@@ -1,11 +1,13 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import QuoteBuilder from "./QuoteBuilder";
+import LanguageSwitch from "./LanguageSwitch";
+import DocumentLocale from "./DocumentLocale";
+import { direction, homeUrls, millUrls, quoteUrls, locale, type Lang } from "../lib/site-locales";
 import site from "./TradingHome.module.css";
 import desk from "./BuyerDesk.module.css";
 
-export const buyerUrls = { en: "/en/recovered-paper-quote", fr: "/fr/cotation-papier-recuperation" } as const;
-type Lang = keyof typeof buyerUrls;
+export const buyerUrls = quoteUrls;
 const copy = {
   en: {
     tag: "TOHIRE · Buyer desk",
@@ -37,19 +39,33 @@ const copy = {
     source: "Référence technique : guide Cepi sur le contrôle qualité des papiers à recycler",
     footer: "Casablanca, Maroc",
   },
+  ar: {
+    tag: "TOHIRE · مساحة المشترين",
+    title: "أعد طلب عرض سعر للورق والكرتون",
+    description: "حدد نوع الورق المسترجع والكمية وميناء الوصول وشروط التسليم للحصول على طلب عرض سعر جاهز للمشاركة.",
+    intro: "حدد نوع المادة والكمية وشروط التسليم التي يحتاجها مصنعك. جهّز طلبا يمكنك مشاركته معنا أو مع فريق المشتريات.",
+    start: "إعداد الطلب", guide: "نقاط للاتفاق قبل الشحن", sourcing: "التوريد من المغرب",
+    checklist: "ثلاث نقاط اتفق عليها قبل الشحن",
+    items: [
+      ["حدد النوع والمواصفات", "اذكر مرجع EN 643 إن كان ينطبق وأرفق مواصفات مصنعك. الاسم التجاري وحده لا يحدد نسبة الرطوبة أو الشوائب المقبولة."],
+      ["قارن العروض على نفس الأساس", "اطلب اسم الميناء وشروط التسليم وفترة الشحن ومدة صلاحية العرض. اسأل عن الرسوم المشمولة في ميناء الوصول."],
+      ["اتفق على الفحص والوثائق", "حدد الصور أو الفحوصات والوثائق المطلوبة. إذا طلبت شحنة تجريبية، اتفق على طريقة تقييمها قبل طلب كميات منتظمة."],
+    ],
+    source: "دليل Cepi لمراقبة جودة الورق المسترجع (بالإنجليزية)",
+    footer: "الدار البيضاء، المغرب",
+  },
 };
 export function buyerMetadata(lang: Lang): Metadata {
   const { title, description } = copy[lang];
-  return { title, description, alternates: { canonical: buyerUrls[lang], languages: buyerUrls }, openGraph: { title, description, url: buyerUrls[lang], images: ["/opengraph-image"], locale: lang === "fr" ? "fr_MA" : "en_GB" } };
+  return { title, description, alternates: { canonical: buyerUrls[lang], languages: buyerUrls }, openGraph: { title, description, url: buyerUrls[lang], images: ["/opengraph-image"], locale: locale[lang] } };
 }
 export default function BuyerDesk({ lang }: { lang: Lang }) {
   const t = copy[lang];
-  const fr = lang === "fr";
-  const other = fr ? "en" : "fr";
-  return <div className={site.site} lang={lang}>
+  return <div className={site.site} lang={lang} dir={direction(lang)}>
+    <DocumentLocale lang={lang} />
     <header className={site.header}><div className={site.headerInner}>
-      <Link href={fr ? "/fr" : "/"} className={site.brand}><span><strong>TOHIRE</strong><small>TRADING MOROCCO</small></span></Link>
-      <div className={site.headerActions}><Link className={site.language} href={buyerUrls[other]} lang={other} hrefLang={other} aria-label={fr ? "Read in English" : "Lire en français"}>{other.toUpperCase()}</Link></div>
+      <Link href={homeUrls[lang]} className={site.brand}><span dir="ltr"><strong>TOHIRE</strong><small>TRADING MOROCCO</small></span></Link>
+      <LanguageSwitch lang={lang} urls={buyerUrls} />
     </div></header>
     <main>
       <section className={desk.hero}><div className={desk.wrap}>
@@ -60,7 +76,7 @@ export default function BuyerDesk({ lang }: { lang: Lang }) {
       <section id="checklist" className={desk.checklist}><div className={desk.wrap}>
         <h2>{t.checklist}</h2><ol>{t.items.map(([title, body], i) => <li key={title}><span aria-hidden="true">0{i+1}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
         <a href="https://www.cepi.org/wp-content/uploads/2021/09/REC-18-024-002.pdf">{t.source} (PDF)</a>
-        <Link href={fr ? "/fr/achat-papier-recycle-maroc" : "/en/wastepaper-morocco"}>{t.sourcing}</Link>
+        <Link href={millUrls[lang]}>{t.sourcing}</Link>
       </div></section>
     </main>
     <footer className={site.footer}><div className={site.footerInner}><strong>TOHIRE TRADING MOROCCO SARL</strong><p>{t.footer}</p><a href="mailto:contact@tohiretrading.com">contact@tohiretrading.com</a></div></footer>
