@@ -11,6 +11,7 @@ const field = "mt-1 min-h-11 w-full rounded-md border border-[#aebdae] bg-[#fff]
 
 export default function ContactForm({ lang = "en" }: { lang?: "en" | "fr" }) {
   const t = strings[lang];
+  const [fallback, setFallback] = useState("mailto:contact@tohiretrading.com");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -28,6 +29,15 @@ export default function ContactForm({ lang = "en" }: { lang?: "en" | "fr" }) {
       form.reset();
       setStatus("success");
     } catch {
+      const labels = [t.intent, t.name, t.company, t.email, t.material, t.qty, t.port, t.message];
+      const keys = ["intent", "name", "company", "email", "material", "qty", "port", "message"] as const;
+      const intents = { buy: t.buy, sell: t.sell, other: t.other };
+      const body = keys.map((key, i) => {
+        const raw = String(input[key] || "");
+        const value = key === "intent" ? (intents[raw as keyof typeof intents] || raw) : raw;
+        return value ? `${labels[i]}: ${value}` : "";
+      }).filter(Boolean).join("\n");
+      setFallback(`mailto:contact@tohiretrading.com?subject=${encodeURIComponent(lang === "fr" ? "Demande commerciale TOHIRE" : "TOHIRE trade enquiry")}&body=${encodeURIComponent(body)}`);
       setStatus("error");
     }
   }
@@ -55,7 +65,7 @@ export default function ContactForm({ lang = "en" }: { lang?: "en" | "fr" }) {
       <p className="text-sm font-normal text-[#405248]">{t.usage}</p>
       <div aria-live="polite">
         {status === "success" && <p>{t.success}</p>}
-        {status === "error" && <p>{t.error} <a className="underline" href="mailto:contact@tohiretrading.com">{t.emailUs}</a></p>}
+        {status === "error" && <p>{t.error} <a className="underline" href={fallback}>{t.emailUs}</a></p>}
       </div>
     </form>
   );

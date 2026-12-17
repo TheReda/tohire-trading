@@ -39,15 +39,27 @@ export async function POST(req: Request) {
     if (!parsed.success) return NextResponse.json({ ok: false }, { status: 400 });
     const data = parsed.data;
 
+    const host = process.env.SMTP_HOST?.trim();
+    const user = process.env.SMTP_USER?.trim();
+    const pass = process.env.SMTP_PASS?.trim();
+    const port = Number(process.env.SMTP_PORT?.trim() || "587");
+    if (!host || !user || !pass || !Number.isInteger(port) || port < 1 || port > 65535) {
+      console.error("TOHIRE contact: incomplete SMTP configuration");
+      return NextResponse.json({ ok: false }, { status: 503 });
+    }
+
     const tr = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: Number(process.env.SMTP_PORT || 587),
-      secure: String(process.env.SMTP_PORT) === "465",
-      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+      host,
+      port,
+      secure: port === 465,
+      auth: { user, pass },
+      connectionTimeout: 8000,
+      greetingTimeout: 8000,
+      socketTimeout: 12000,
     });
 
-    const toAddr = process.env.MAIL_TO || "contact@tohiretrading.com";
-    const fromAddr = process.env.MAIL_FROM || "ToHiRe TRADING MOROCCO <contact@tohiretrading.com>";
+    const toAddr = process.env.SMTP_TO?.trim() || process.env.MAIL_TO?.trim() || "contact@tohiretrading.com";
+    const fromAddr = process.env.SMTP_FROM?.trim() || process.env.MAIL_FROM?.trim() || "TOHIRE TRADING MOROCCO <contact@tohiretrading.com>";
 
     const subject = `[TOHIRE website] ${data.intent.toUpperCase()} enquiry`;
 
@@ -76,7 +88,11 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json({ ok: true });
-  } catch {
+  } catch (error) {
+    const e = error as { code?: unknown; responseCode?: unknown };
+    const code = typeof e.code === "string" && /^[A-Z_]{2,25}$/.test(e.code) ? e.code : "UNKNOWN";
+    const responseCode = typeof e.responseCode === "number" ? e.responseCode : undefined;
+    console.error("TOHIRE contact: delivery failed", { code, responseCode });
     return NextResponse.json({ ok: false }, { status: 502 });
   }
 }
