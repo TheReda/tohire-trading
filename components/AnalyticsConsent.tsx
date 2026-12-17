@@ -23,11 +23,11 @@ export default function AnalyticsConsent({ lang }: { lang: "en" | "fr" | "ar" })
     <Script id="tohire-analytics" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(id)});`}</Script>
   </>;
   if (choice !== "unknown") return null;
-  return <aside aria-label={lang === "ar" ? "قياس زيارات الموقع" : fr ? "Mesure d’audience" : "Analytics consent"} className="fixed bottom-3 inset-x-3 z-40 mx-auto max-w-lg rounded-lg border border-[#b4c1b3] bg-[#f6f5ee] p-4 text-[#172d26] shadow-lg">
+  return <aside aria-label={lang === "ar" ? "قياس زيارات الموقع" : fr ? "Mesure d’audience" : "Analytics consent"} className="fixed bottom-3 inset-x-3 z-40 mx-auto max-w-lg rounded-lg border border-[var(--theme-border)] bg-[var(--consent-bg)] p-4 text-[var(--form-text)] shadow-lg">
     <p>{lang === "ar" ? "هل تسمح بملفات تعريف الارتباط لقياس زيارات الموقع؟" : fr ? "Autoriser les cookies de mesure d’audience ?" : "Allow analytics cookies?"}</p>
     <div className="mt-2 flex flex-wrap gap-3">
-      <button className="rounded border border-[#173b2f] px-3 py-2" onClick={() => choose("declined")}>{lang === "ar" ? "رفض" : fr ? "Refuser" : "Decline"}</button>
-      <button className="rounded border border-[#173b2f] px-3 py-2" onClick={() => choose("accepted")}>{lang === "ar" ? "سماح" : fr ? "Autoriser" : "Allow"}</button>
+      <button className="rounded border border-[var(--theme-border)] px-3 py-2" onClick={() => choose("declined")}>{lang === "ar" ? "رفض" : fr ? "Refuser" : "Decline"}</button>
+      <button className="rounded border border-[var(--theme-border)] px-3 py-2" onClick={() => choose("accepted")}>{lang === "ar" ? "سماح" : fr ? "Autoriser" : "Allow"}</button>
     </div>
   </aside>;
 }

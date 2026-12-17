@@ -2,7 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: dark; }
-html, body { height: 100%; }
-body { background: #0b0f14; color: #e2e8f0; }
-a { text-underline-offset: 2px; }
+:root {
+  color-scheme: light;
+  --bg:#fff; --fg:#202820; --panel:#f3f4ed; --muted:#4c5750;
+  --theme-border:#b4c1b3; --theme-link:#1a4939;
+  --form-bg:#fff; --form-text:#172d26; --form-border:#aebdae;
+  --form-placeholder:#526359; --form-muted:#405248; --form-focus:#286548;
+  --form-action:#173b2f; --form-action-hover:#255743; --form-action-text:#fff;
+  --consent-bg:#f6f5ee;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#101712; --fg:#e9eee7; --panel:#19251d; --theme-muted:#b8c7ba; --muted:var(--theme-muted);
+  --surface:#162119; --surface-raised:#202f25;
+  --theme-border:#455d4c; --theme-link:#bcdfc3; --theme-accent:#f4c889;
+  --form-bg:#131c16; --form-text:#e9eee7; --form-border:#708b76;
+  --form-placeholder:#aabdad; --form-muted:#b8c7ba; --form-focus:#9bd4a5;
+  --form-action:#b6d9ba; --form-action-hover:#d1ebd2; --form-action-text:#122718;
+  --consent-bg:#19251d;
+}
+html, body { height:100%; }
+body { background:var(--bg); color:var(--fg); }
+a { text-underline-offset:2px; }

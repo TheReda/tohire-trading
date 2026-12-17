@@ -32,3 +32,31 @@
 .optional{margin-block:0 1rem;border-block:1px solid #dce5da}
 .optional summary{min-height:2.75rem;cursor:pointer;padding-block:.6rem;color:#173b2f;font-weight:700}
 .optional summary:focus-visible{outline:2px solid #286548;outline-offset:2px}
+
+:global(html[data-theme="dark"]) .hero{background:var(--panel);color:var(--fg);border-color:var(--theme-border)}
+:global(html[data-theme="dark"]) .hero p,
+:global(html[data-theme="dark"]) .quietButton,
+:global(html[data-theme="dark"]) .optional summary,
+:global(html[data-theme="dark"]) .checklist li>span,
+:global(html[data-theme="dark"]) .checklist a{color:var(--theme-link)}
+:global(html[data-theme="dark"]) .intro,
+:global(html[data-theme="dark"]) .inputs small,
+:global(html[data-theme="dark"]) .output p,
+:global(html[data-theme="dark"]) .hint{color:var(--muted)}
+:global(html[data-theme="dark"]) .fields,
+:global(html[data-theme="dark"]) .checklist li{background:var(--surface)}
+:global(html[data-theme="dark"]) .output,
+:global(html[data-theme="dark"]) .checklist{background:var(--panel)}
+:global(html[data-theme="dark"]) .fields,
+:global(html[data-theme="dark"]) .output,
+:global(html[data-theme="dark"]) .optional,
+:global(html[data-theme="dark"]) .checklist li{border-color:var(--theme-border)}
+:global(html[data-theme="dark"]) .inputs input,
+:global(html[data-theme="dark"]) .inputs select,
+:global(html[data-theme="dark"]) .inputs textarea,
+:global(html[data-theme="dark"]) .output textarea{background:var(--form-bg);color:var(--form-text);border-color:var(--form-border)}
+:global(html[data-theme="dark"]) .inputs input::placeholder,
+:global(html[data-theme="dark"]) .inputs textarea::placeholder{color:var(--form-placeholder);opacity:1}
+:global(html[data-theme="dark"]) .workspace :focus-visible{outline-color:var(--form-focus)}
+:global(html[data-theme="dark"]) .mainButton{background:var(--form-action);color:var(--form-action-text)}
+:global(html[data-theme="dark"]) .mainButton:hover{background:var(--form-action-hover)}
