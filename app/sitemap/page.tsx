@@ -12,6 +12,8 @@ const routes = [
   { href: "/en/sop-office-paper", label: "EN • SOP 2.05" },
   { href: "/en/shavings-ncc", label: "EN • NCC / Shavings 4.01" },
   { href: "/en/wastepaper-morocco", label: "EN • Wastepaper Morocco" },
+  { href: "/en/recovered-paper-quote", label: "EN • Buyer desk" },
+  { href: "/fr/cotation-papier-recuperation", label: "FR • Espace acheteurs" },
   { href: "/fr/occ-carton-maroc", label: "FR • OCC Carton Maroc" },
   { href: "/fr/papiers-melanges", label: "FR • Papiers mélangés" }
 ];

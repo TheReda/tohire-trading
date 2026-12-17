@@ -1,0 +1,126 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import type { FormEvent } from "react";
+import s from "./BuyerDesk.module.css";
+
+const labels = {
+  en: {
+    fields: "Shipment requirements", preview: "Your purchase brief", placeholder: "Fill in the required fields and generate your brief. Nothing is sent automatically.", required: "Fields marked * are required.",
+    grade: "Grade", tonnage: "Quantity (metric tonnes)", port: "Destination / named port", incoterm: "Preferred Incoterm", window: "Target loading window", cadence: "Order type", notes: "Mill requirements", otherGrade: "Other / mill specification", gradePrompt: "Select a grade", undecided: "To be discussed", one: "Trial lot", regular: "Recurring order", spot: "Spot purchase", portHint: "e.g. Gemlik, Türkiye", windowHint: "e.g. first half of March", notesHint: "Moisture limits, non-paper components, bale requirements, inspection or documents.",
+    submit: "Generate my brief", subject: "Recovered paper quote request", email: "Open email to TOHIRE", copy: "Copy brief", download: "Download brief (.txt)", copied: "Brief copied.", notCopied: "Select and copy the text below, or download the brief.", changed: "Inputs changed. Generate the brief again to include your edits.", example: "Load example", exampleNote: "Illustrative only. It does not indicate stock, a price or a shipping offer.", terms: "This is a request, not a quote. The data stays on this page unless you copy, download or open it in your email app.", emailAlt: "After opening your email app, add your name, company and any attachments, then send.", qtyNote: "For recurring orders, enter tonnes per month.",
+    gradeNames: ["OCC · corrugated board", "NCC · new corrugated cuttings", "Mixed paper and board", "SOP · sorted office paper"], exampleWindow: "Next available sailing", exampleNotes: "Please confirm bale dimensions, moisture measurement method and loading photos.",
+  },
+  fr: {
+    fields: "Détails de l’expédition", preview: "Votre demande d’achat", placeholder: "Renseignez les champs obligatoires et générez votre demande. Rien n’est envoyé automatiquement.", required: "Les champs marqués * sont obligatoires.",
+    grade: "Qualité", tonnage: "Quantité (tonnes métriques)", port: "Destination / port nommé", incoterm: "Incoterm souhaité", window: "Période de chargement", cadence: "Type d’achat", notes: "Exigences de la papeterie", otherGrade: "Autre / cahier des charges usine", gradePrompt: "Sélectionner une qualité", undecided: "À convenir", one: "Lot d’essai", regular: "Programme régulier", spot: "Achat ponctuel", portHint: "Ex. Gemlik, Turquie", windowHint: "Ex. première quinzaine de mars", notesHint: "Limites d’humidité, composants non papetiers, conditionnement des balles, inspection ou documents.",
+    submit: "Générer ma demande", subject: "Demande de cotation papier de récupération", email: "Ouvrir un e-mail à TOHIRE", copy: "Copier la demande", download: "Télécharger (.txt)", copied: "Demande copiée.", notCopied: "Sélectionnez et copiez le texte ci-dessous, ou téléchargez la demande.", changed: "Vous avez modifié des champs. Générez à nouveau la demande pour inclure vos changements.", example: "Charger un exemple", exampleNote: "Exemple indicatif : ni stock, ni prix, ni offre de transport.", terms: "Ceci est une demande, pas une offre. Les données restent sur cette page, sauf si vous les copiez, les téléchargez ou ouvrez votre messagerie.", emailAlt: "Dans votre messagerie, ajoutez votre nom, votre société et les pièces jointes, puis envoyez.", qtyNote: "Pour un programme régulier, indiquez le tonnage mensuel.",
+    gradeNames: ["OCC · carton ondulé", "NCC · chutes neuves de carton", "Papiers et cartons mélangés", "SOP · papiers de bureau triés"], exampleWindow: "Prochain départ disponible", exampleNotes: "Merci de confirmer les dimensions des balles, la méthode de mesure de l’humidité et les photos au chargement.",
+  },
+};
+const grades = ["occ", "ncc", "mixed", "sop", "other"];
+
+export default function QuoteBuilder({ lang }: { lang: keyof typeof labels }) {
+  const t = labels[lang];
+  const form = useRef<HTMLFormElement>(null);
+  const output = useRef<HTMLTextAreaElement>(null);
+  const [brief, setBrief] = useState("");
+  const [stale, setStale] = useState(false);
+  const [example, setExample] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [download, setDownload] = useState("");
+
+  useEffect(() => {
+    const choice = new URLSearchParams(window.location.search).get("grade") || "";
+    const field = form.current?.elements.namedItem("grade");
+    if (choice && grades.includes(choice) && field instanceof HTMLSelectElement && !field.value) field.value = choice;
+  }, []);
+  useEffect(() => {
+    if (!brief || stale) return;
+    const url = URL.createObjectURL(new Blob([brief + "\r\n"], { type: "text/plain;charset=utf-8" }));
+    setDownload(url);
+    return () => URL.revokeObjectURL(url);
+  }, [brief, stale]);
+
+  function generate(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const v = new FormData(e.currentTarget);
+    const read = (key: string) => String(v.get(key) || "").trim();
+    const port = e.currentTarget.elements.namedItem("port");
+    if (!read("port") && port instanceof HTMLInputElement) {
+      port.setCustomValidity(t.required);
+      port.reportValidity();
+      return;
+    }
+    const g = grades.indexOf(read("grade"));
+    if (g < 0) return;
+    const kind = read("cadence");
+    const unit = kind === "regular" ? (lang === "fr" ? "t/mois" : "t/month") : "t";
+    const lines = [
+      [t.grade, t.gradeNames[g] || t.otherGrade],
+      [t.cadence, kind === "trial" ? t.one : kind === "regular" ? t.regular : kind === "spot" ? t.spot : ""],
+      [t.tonnage, `${read("tonnage")} ${unit}`],
+      [t.port, read("port")], [t.incoterm, read("incoterm") || t.undecided],
+      [t.window, read("window")], [t.notes, read("notes")],
+    ].filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`);
+    setBrief([t.subject, ...lines].join("\r\n"));
+    setStale(false);
+    setNotice("");
+    requestAnimationFrame(() => output.current?.focus());
+  }
+
+  function loadExample() {
+    if (!form.current) return;
+    const values = { grade: "occ", cadence: "trial", tonnage: "100", port: t.portHint.replace(/^(e\.g\.|Ex\.)\s*/, ""), incoterm: "CFR", window: t.exampleWindow, notes: t.exampleNotes };
+    for (const [key, value] of Object.entries(values)) {
+      const field = form.current.elements.namedItem(key);
+      if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement) {
+        field.setCustomValidity("");
+        field.value = value;
+      }
+    }
+    setExample(true);
+    setStale(Boolean(brief));
+    setNotice("");
+  }
+
+  async function copy() {
+    try { await navigator.clipboard.writeText(brief); setNotice(t.copied); }
+    catch { output.current?.select(); setNotice(t.notCopied); }
+  }
+  const ready = brief && !stale;
+  return <div className={s.workspace}>
+    <form ref={form} className={s.fields} onSubmit={generate} onInput={event => {
+      if (event.target instanceof HTMLInputElement) event.target.setCustomValidity("");
+      if (brief) setStale(true);
+      setNotice("");
+    }}>
+      <h2>{t.fields}</h2><p>{t.required}</p>
+      <div className={s.inputs}>
+        <label>{t.grade} *<select name="grade" required defaultValue=""><option value="" disabled>{t.gradePrompt}</option>{grades.map((g,i) => <option key={g} value={g}>{t.gradeNames[i] || t.otherGrade}</option>)}</select></label>
+        <label>{t.tonnage} *<input name="tonnage" type="number" inputMode="decimal" min="0.1" max="1000000" step="0.1" aria-describedby="quote-quantity-hint" required/><small id="quote-quantity-hint">{t.qtyNote}</small></label>
+        <label>{t.port} *<input name="port" required maxLength={100} placeholder={t.portHint}/></label>
+        <label>{t.incoterm}<select name="incoterm" defaultValue=""><option value="">{t.undecided}</option><option>FOB</option><option>CFR</option><option>CIF</option><option>FCA</option></select></label>
+        <label>{t.cadence}<select name="cadence" defaultValue=""><option value="">{t.undecided}</option><option value="trial">{t.one}</option><option value="regular">{t.regular}</option><option value="spot">{t.spot}</option></select></label>
+        <label>{t.window}<input name="window" maxLength={100} placeholder={t.windowHint}/></label>
+        <label className={s.full}>{t.notes}<textarea name="notes" maxLength={350} rows={3} placeholder={t.notesHint} /></label>
+      </div>
+      <div className={s.controls}><button className={s.mainButton} type="submit">{t.submit}</button><button className={s.quietButton} type="button" onClick={loadExample}>{t.example}</button></div>
+      {example && <p className={s.hint} role="status">{t.exampleNote}</p>}
+    </form>
+    <section aria-labelledby="quote-output" className={s.output}>
+      <h2 id="quote-output">{t.preview}</h2>
+      {!brief && <p>{t.placeholder}</p>}
+      {brief && <><textarea ref={output} aria-labelledby="quote-output" rows={12} readOnly value={brief}/>{stale && <p role="status">{t.changed}</p>}</>}
+      {ready && <>
+        <div className={s.controls}>
+          <a className={s.mainButton} href={`mailto:contact@tohiretrading.com?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(brief)}`}>{t.email}</a>
+          <button className={s.quietButton} type="button" onClick={copy}>{t.copy}</button>
+          {download && <a className={s.quietButton} href={download} download="tohire-rfq.txt">{t.download}</a>}
+        </div>
+        <p aria-live="polite">{notice}</p><p>{t.emailAlt}</p>
+      </>}
+      <p className={s.hint}>{t.terms}</p>
+    </section>
+  </div>;
+}

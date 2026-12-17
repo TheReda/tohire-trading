@@ -4,6 +4,7 @@ import ContactForm from "./ContactForm";
 import EnquiryLink from "./EnquiryLink";
 import AnalyticsConsent from "./AnalyticsConsent";
 import styles from "./TradingHome.module.css";
+import { buyerUrls } from "./BuyerDesk";
 
 const email = "contact@tohiretrading.com";
 const phone = "+31621939420";
@@ -39,7 +40,7 @@ export default function TradingHome({ lang }: { lang: "en" | "fr" }) {
           </Link>
           <nav className={styles.nav} aria-label={fr ? "Navigation principale" : "Main navigation"}>
             <a href="#materials">{fr ? "Matières" : "Materials"}</a>
-            <Link href={millPage}>{fr ? "Papeteries" : "For mills"}</Link>
+            <Link href={buyerUrls[lang]}>{fr ? "Espace acheteurs" : "Buyer desk"}</Link>
             <a href="#resources">{fr ? "Ressources" : "Resources"}</a>
           </nav>
           <div className={styles.headerActions}>
@@ -56,7 +57,7 @@ export default function TradingHome({ lang }: { lang: "en" | "fr" }) {
               <h1>{fr ? "Papiers et cartons récupérés, du Maroc à l’international." : "Recovered paper trading, from Morocco to global markets."}</h1>
               <p>{fr ? "TOHIRE relie les fournisseurs de matières recyclables aux papeteries. Nous coordonnons le sourcing, la qualité et l’expédition, du chargement à la livraison." : "TOHIRE connects recovered paper suppliers with paper mills. We coordinate sourcing, quality and shipping, from loading through delivery."}</p>
               <div className={styles.actions}>
-                <a className={styles.primary} href="#buy">{fr ? "Je veux acheter" : "I want to buy"}</a>
+                <Link className={styles.primary} href={buyerUrls[lang]}>{fr ? "Préparer ma cotation" : "Build a quote request"}</Link>
                 <a className={styles.secondary} href="#sell">{fr ? "Je veux vendre" : "I want to sell"}</a>
               </div>
             </div>
@@ -64,6 +65,15 @@ export default function TradingHome({ lang }: { lang: "en" | "fr" }) {
               <Image src="/images/grades/occ.jpg" alt={fr ? "Balles de cartons ondulés récupérés" : "Bales of recovered corrugated cardboard"} fill priority sizes="(max-width: 820px) 100vw, 45vw" />
               <figcaption>{fr ? "Carton ondulé récupéré · OCC" : "Recovered corrugated board · OCC"}</figcaption>
             </figure>
+          </div>
+        </section>
+
+        <section className={styles.buyerBand} aria-label={fr ? "Espace acheteurs" : "Buyer desk"}>
+          <div className={styles.buyerBandInner}>
+            <div><p className={styles.kicker}>{fr ? "Conçu pour les papeteries" : "Built for paper mills"}</p>
+              <h2>{fr ? "Du besoin usine à une demande chiffrable." : "Turn mill requirements into a quote-ready brief."}</h2>
+              <p>{fr ? "Qualité, tonnage, port, Incoterm et critères d’acceptation. Préparez et partagez votre demande sans créer de compte." : "Grade, tonnage, port, Incoterm and acceptance criteria. Build and share your request without an account."}</p></div>
+            <Link className={styles.headerContact} href={buyerUrls[lang]}>{fr ? "Ouvrir l’espace acheteurs" : "Open the buyer desk"} <span aria-hidden="true">→</span></Link>
           </div>
         </section>
 
@@ -100,7 +110,7 @@ export default function TradingHome({ lang }: { lang: "en" | "fr" }) {
             <div>
               <p className={styles.kicker}>{fr ? "Parlons de votre prochain lot" : "Let’s talk about your next shipment"}</p>
               <h2>{fr ? "Une offre ou un besoin ?" : "Have a lot to sell or a grade to source?"}</h2>
-              <div className={styles.path} id="buy"><strong>{fr ? "Pour les papeteries et acheteurs" : "For mills and buyers"}</strong><p>{fr ? "Indiquez la qualité recherchée, le tonnage et le port de destination." : "Tell us the grade, tonnage and destination port you need."}</p><EnquiryLink intent="buy">{fr ? "Décrire mon besoin" : "Describe my requirement"}</EnquiryLink><br /><Link href={millPage}>{fr ? "Approvisionnement des papeteries" : "Sourcing guide for mills"}</Link></div>
+              <div className={styles.path} id="buy"><strong>{fr ? "Pour les papeteries et acheteurs" : "For mills and buyers"}</strong><p>{fr ? "Indiquez la qualité recherchée, le tonnage et le port de destination." : "Tell us the grade, tonnage and destination port you need."}</p><Link href={buyerUrls[lang]}>{fr ? "Préparer ma demande d’achat" : "Build a purchase brief"}</Link><br /><Link href={millPage}>{fr ? "Approvisionnement des papeteries" : "Sourcing guide for mills"}</Link></div>
               <div className={styles.path} id="sell"><strong>{fr ? "Pour les fournisseurs" : "For suppliers"}</strong><p>{fr ? "Indiquez la qualité, le volume disponible et le lieu de chargement." : "Tell us the grade, available volume and loading location."}</p><EnquiryLink intent="sell">{fr ? "Présenter mon lot" : "Tell us about my lot"}</EnquiryLink></div>
               <div className={styles.direct}><a href={`mailto:${email}`}>{email}</a><a href={`tel:${phone}`}>+31 6 21 93 94 20</a><a href={whatsapp}>WhatsApp</a></div>
             </div>

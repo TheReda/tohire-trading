@@ -8,6 +8,7 @@ const paired = [
   ["/en/shavings-ncc", "/fr/chutes-carton-ncc"],
   ["/en/sop-office-paper", "/fr/papiers-bureau-tries"],
   ["/en/wastepaper-morocco", "/fr/achat-papier-recycle-maroc"],
+  ["/en/recovered-paper-quote", "/fr/cotation-papier-recuperation"],
 ] as const;
 const single = ["/en643"];
 
