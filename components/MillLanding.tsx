@@ -81,7 +81,7 @@ export default function MillLanding({ lang }: { lang: "en" | "fr" }) {
           <p>{t.intro}</p>
           <div className={styles.actions}><Link className={styles.primary} href={quote}>{t.quote}</Link><a className={styles.secondary} href="#grades">{t.all}</a></div>
         </div>
-        <figure className={styles.heroPhoto}><Image src="/images/grades/occ.jpg" fill priority sizes="(max-width: 820px) 100vw, 48vw" alt={fr ? "Carton ondulé en balles" : "Baled corrugated cardboard"} /></figure>
+        <figure className={styles.heroPhoto}><Image src="/images/editorial/hero.webp" fill priority sizes="(max-width: 820px) 100vw, 48vw" alt={fr ? "Illustration de carton ondulé en balles" : "Illustration of baled corrugated board"} /><figcaption>{fr ? "Visuel d’illustration" : "Illustrative image"}</figcaption></figure>
       </div>
     </section>
     <section className={styles.section} id="grades">
