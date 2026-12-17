@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { z } from "zod";
+import { ContactResendError, sendContactViaResend } from "../../../lib/contact-resend";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const schema = z.object({
+  website_reference: z.string().max(500).optional().default(""),
   intent: z.enum(["buy", "sell", "other"]).optional().default("other"),
   name: z.string().trim().min(1).max(120),
   company: z.string().trim().max(160).optional().default(""),
@@ -39,6 +41,42 @@ export async function POST(req: Request) {
     if (!parsed.success) return NextResponse.json({ ok: false }, { status: 400 });
     const data = parsed.data;
 
+    // Drop unsolicited browser-origin submissions and simple form bots.
+    const origin = req.headers.get("origin");
+    if (origin && origin !== new URL(req.url).origin) {
+      return NextResponse.json({ ok: false }, { status: 403 });
+    }
+    if (data.website_reference.trim()) return NextResponse.json({ ok: true });
+
+    const subject = `[TOHIRE website] ${data.intent.toUpperCase()} enquiry`;
+
+    const lines = [
+      `Enquiry: ${data.intent}`,
+      `Name: ${data.name}`,
+      `Company: ${data.company}`,
+      `Email: ${data.email}`,
+      `Phone: ${data.phone}`,
+      `Country: ${data.country}`,
+      `Material: ${data.material}`,
+      `Grade: ${data.grade}`,
+      `Quantity: ${data.qty}`,
+      `Incoterm: ${data.incoterm}`,
+      `Port: ${data.port}`,
+      `Message: ${data.message}`,
+    ].join("\n");
+
+    const html = renderHtml("New website contact", htmlEscape(lines).replace(/\n/g, "<br/>"));
+    if (process.env.CONTACT_MAIL_PROVIDER?.trim().toLowerCase() === "resend") {
+      const key = process.env.RESEND_API_KEY?.trim();
+      if (!key) {
+        console.error("TOHIRE contact: Resend selected but not configured");
+        return NextResponse.json({ ok: false }, { status: 503 });
+      }
+      const id = await sendContactViaResend(key, { replyTo: data.email, subject, text: lines, html });
+      console.info("TOHIRE contact: Resend accepted", { id });
+      return NextResponse.json({ ok: true });
+    }
+
     const host = process.env.SMTP_HOST?.trim();
     const user = process.env.SMTP_USER?.trim();
     const pass = process.env.SMTP_PASS?.trim();
@@ -61,34 +99,21 @@ export async function POST(req: Request) {
     const toAddr = process.env.SMTP_TO?.trim() || process.env.MAIL_TO?.trim() || "contact@tohiretrading.com";
     const fromAddr = process.env.SMTP_FROM?.trim() || process.env.MAIL_FROM?.trim() || "TOHIRE TRADING MOROCCO <contact@tohiretrading.com>";
 
-    const subject = `[TOHIRE website] ${data.intent.toUpperCase()} enquiry`;
-
-    const lines = [
-      `Enquiry: ${data.intent}`,
-      `Name: ${data.name}`,
-      `Company: ${data.company}`,
-      `Email: ${data.email}`,
-      `Phone: ${data.phone}`,
-      `Country: ${data.country}`,
-      `Material: ${data.material}`,
-      `Grade: ${data.grade}`,
-      `Quantity: ${data.qty}`,
-      `Incoterm: ${data.incoterm}`,
-      `Port: ${data.port}`,
-      `Message: ${data.message}`,
-    ].join("\n");
-
     await tr.sendMail({
       from: fromAddr,
       to: toAddr,
       replyTo: data.email,
       subject,
       text: lines,
-      html: renderHtml("New website contact", htmlEscape(lines).replace(/\n/g, "<br/>")),
+      html,
     });
 
     return NextResponse.json({ ok: true });
   } catch (error) {
+    if (error instanceof ContactResendError) {
+      console.error("TOHIRE contact: Resend rejected delivery", { status: error.status });
+      return NextResponse.json({ ok: false }, { status: 502 });
+    }
     const e = error as { code?: unknown; responseCode?: unknown };
     const code = typeof e.code === "string" && /^[A-Z_]{2,25}$/.test(e.code) ? e.code : "UNKNOWN";
     const responseCode = typeof e.responseCode === "number" ? e.responseCode : undefined;
