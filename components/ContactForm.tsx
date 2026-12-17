@@ -55,6 +55,7 @@ export default function ContactForm({ lang = "en" }: { lang?: keyof typeof strin
 
   return (
     <form ref={formRef} onSubmit={submit} className="grid gap-4 text-sm font-medium text-[#172d26]" aria-busy={status === "sending"}>
+      <div hidden><label>Website reference<input name="website_reference" tabIndex={-1} autoComplete="off" /></label></div>
       <label>{t.intent}
         <select className={field} name="intent" required defaultValue="">
           <option value="" disabled>{t.choose}</option>
