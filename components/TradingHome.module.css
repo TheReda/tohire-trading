@@ -60,3 +60,9 @@
 .millFaq details{background:white;border:1px solid var(--line);border-radius:.45rem;margin-block:.65rem;padding:.8rem 1rem}
 .millFaq summary{cursor:pointer;font-weight:750}
 .millFaq p{margin-top:.55rem;color:#46584d}
+.buyerBand{background:#e5ecd9;border-bottom:1px solid #d3ddc8}
+.buyerBandInner{width:min(calc(100% - 3rem),75rem);margin-inline:auto;display:flex;justify-content:space-between;align-items:center;gap:1.25rem;padding-block:1.55rem}
+.buyerBand h2{font-size:clamp(1.3rem,3vw,1.85rem);font-weight:760;line-height:1.13;letter-spacing:-.026em;margin:.3rem 0}
+.buyerBandInner>a{font-weight:720;flex-shrink:0;min-height:2.8rem;display:inline-flex;align-items:center;gap:.5rem}
+.buyerBandInner>a:hover{background:#255743}
+@media(max-width:700px){.buyerBandInner{width:calc(100% - 2rem);flex-direction:column;align-items:flex-start}}

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import styles from "./TradingHome.module.css";
+import { buyerUrls } from "./BuyerDesk";
 
 const enUrl = "/en/wastepaper-morocco";
 const frUrl = "/fr/achat-papier-recycle-maroc";
@@ -64,7 +65,7 @@ export default function MillLanding({ lang }: { lang: "en" | "fr" }) {
   const t = content[lang];
   const fr = lang === "fr";
   const home = fr ? "/fr" : "/";
-  const quote = `${home}?intent=buy#inquiry`;
+  const quote = buyerUrls[lang];
   return <main className={styles.site} lang={lang}>
     <header className={styles.header}>
       <div className={styles.headerInner}>

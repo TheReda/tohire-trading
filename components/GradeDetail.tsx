@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import styles from "./TradingHome.module.css";
+import { buyerUrls } from "./BuyerDesk";
 
 const data = {
   occ: { code: "1.05", image: "occ.jpg", en: ["Old corrugated containers (OCC)", "Recovered corrugated boxes and sheets, sorted and prepared for shipment."], fr: ["Cartons ondulés usagés (OCC)", "Caisses et plaques de carton ondulé récupérées, triées et préparées pour l’expédition."], enPath: "/en/occ", frPath: "/fr/occ-carton-maroc" },
@@ -37,7 +38,7 @@ export default function GradeDetail({ grade, lang }: { grade: Grade; lang: Lang 
           <p className={styles.eyebrow + " mt-5"}>EN 643 · {d.code}</p>
           <h1>{title}</h1>
           <p>{desc}</p>
-          <div className={styles.actions}><Link className={styles.primary} href={`${home}?intent=buy&grade=${encodeURIComponent(title + " · " + d.code)}#inquiry`}>{fr ? "Demander une cotation" : "Request a quotation"}</Link></div>
+          <div className={styles.actions}><Link className={styles.primary} href={`${buyerUrls[lang]}?grade=${grade}`}>{fr ? "Demander une cotation" : "Request a quotation"}</Link></div>
         </div>
         <figure className={styles.heroPhoto}><Image src={"/images/grades/" + d.image} alt={title} fill priority sizes="(max-width: 820px) 100vw, 48vw" /></figure>
       </div>
