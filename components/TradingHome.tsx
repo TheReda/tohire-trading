@@ -50,7 +50,7 @@ export default function TradingHome({ lang }: { lang: Lang }) {
           <p className={h.kicker}>{ar ? "الدار البيضاء، المغرب · تجارة بالجملة" : fr ? "Casablanca, Maroc · Négoce B2B" : "Casablanca, Morocco · B2B trading"}</p>
           <h1>{ar ? "ورق وكرتون لإعادة التدوير" : fr ? "Papiers et cartons récupérés." : "Recovered paper and board."}</h1>
           <p className={h.heroIntro}>{ar ? "نوفر الورق والكرتون المسترجع من المغرب لمصانع الورق، وننسق المواصفات والشحن ووثائق التصدير." : fr ? "Du sourcing au Maroc à la livraison aux papeteries. Nous coordonnons les spécifications, le transport et les documents export." : "From sourcing in Morocco to delivery to paper mills. We coordinate specifications, freight and export documents."}</p>
-          <div className={h.actions}><Link className={h.primary} href={buyerUrls[lang]}>{ar ? "إعداد طلب عرض سعر" : fr ? "Préparer ma cotation" : "Build a quote request"} <Arrow /></Link><a className={h.textLink} href="#sell">{ar ? "عرض كمية للبيع" : fr ? "Proposer un lot" : "Offer a lot"}</a></div>
+          <div className={h.actions}><Link className={h.primary} href={buyerUrls[lang]}>{ar ? "اطلب عرض سعر" : fr ? "Demander une cotation" : "Request a quote"} <Arrow /></Link><a className={h.textLink} href="#sell">{ar ? "عرض كمية للبيع" : fr ? "Proposer un lot" : "Offer a lot"}</a></div>
         </div>
         <figure className={h.heroImage}>
           <Image src="/images/editorial/hero.webp" alt={ar ? "صورة توضيحية لبالات كرتون مموج في مستودع" : fr ? "Illustration de balles de carton ondulé dans un entrepôt" : "Illustration of baled corrugated board in a warehouse"} fill priority sizes="(max-width: 790px) 100vw, (max-width: 1250px) 56vw, 700px" />
@@ -75,10 +75,10 @@ export default function TradingHome({ lang }: { lang: Lang }) {
       <section className={h.mill} aria-labelledby="mill-title">
         <div id="buy">
           <p className={h.kicker}>{ar ? "للمشترين" : fr ? "Pour les acheteurs" : "For buyers"}</p>
-          <h2 id="mill-title">{ar ? "اطلب عرض سعر بالمواصفات التي تحتاجها" : fr ? "Une cotation commence par un besoin clair." : "A good quote starts with a clear brief."}</h2>
-          <p>{ar ? "حدد نوع الورق والكمية والميناء وشروط التسليم. يمكنك إعداد طلب ومشاركته دون إنشاء حساب." : fr ? "Qualité, tonnage, port, Incoterm. Composez une demande prête à partager, sans créer de compte." : "Grade, volume, port and Incoterm. Create a shareable purchase brief, without an account."}</p>
+          <h2 id="mill-title">{ar ? "اطلب عرض سعر بالمواصفات التي تحتاجها" : fr ? "Demandez un prix pour votre papeterie." : "Request a price for your mill."}</h2>
+          <p>{ar ? "اختر نوع الورق وأدخل الكمية وميناء الوصول. راجع طلبك وأرسله من الموقع دون إنشاء حساب." : fr ? "Indiquez la qualité, le tonnage et le port de destination. Relisez puis envoyez votre demande depuis le site, sans créer de compte." : "Choose the grade, tonnage and destination port. Review and send your request directly from the site, without an account."}</p>
         </div>
-        <Link href={buyerUrls[lang]} className={h.primary}>{ar ? "مساحة المشترين" : fr ? "Ouvrir l’espace acheteurs" : "Open the buyer desk"} <Arrow /></Link>
+        <Link href={buyerUrls[lang]} className={h.primary}>{ar ? "ابدأ طلبك" : fr ? "Commencer ma demande" : "Start my request"} <Arrow /></Link>
       </section>
 
       <section className={`${h.section} ${h.contact}`} id="contact">

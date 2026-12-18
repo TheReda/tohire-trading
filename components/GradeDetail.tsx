@@ -5,6 +5,7 @@ import styles from "./TradingHome.module.css";
 import { direction, homeUrls, quoteUrls as buyerUrls, gradeUrls, locale, type Lang } from "../lib/site-locales";
 import LanguageSwitch from "./LanguageSwitch";
 import DocumentLocale from "./DocumentLocale";
+import { GradeContactActions, OccBuyerQuestions } from "./GradeBuyerProof";
 
 const data = {
   occ: { code: "1.05", image: "occ.webp", en: ["Old corrugated containers (OCC)", "Recovered corrugated boxes and sheets, sorted and prepared for shipment."], fr: ["Cartons ondulés usagés (OCC)", "Caisses et plaques de carton ondulé récupérées, triées et préparées pour l’expédition."], ar: ["كرتون مموج مستعمل (OCC)", "صناديق وألواح كرتون مموج مستعملة، تفرز وتجهز للشحن."], urls: gradeUrls.occ },
@@ -26,6 +27,10 @@ export default function GradeDetail({ grade, lang }: { grade: Grade; lang: Lang 
   const ar = lang === "ar";
   const home = homeUrls[lang];
   const [title, desc] = d[lang];
+  const quoteHref = `${buyerUrls[lang]}?grade=${grade}#prepare`;
+  const quoteLabel = grade === "occ"
+    ? (ar ? "اطلب عرض سعر لكرتون OCC" : fr ? "Demander une cotation OCC" : "Request an OCC quote")
+    : (ar ? "اطلب عرض سعر" : fr ? "Demander une cotation" : "Request a quotation");
   return <main className={styles.site} lang={lang} dir={direction(lang)}>
     <DocumentLocale lang={lang} />
     <div className={styles.header}>
@@ -41,11 +46,12 @@ export default function GradeDetail({ grade, lang }: { grade: Grade; lang: Lang 
           <p className={styles.eyebrow + " mt-5"}><bdi dir="ltr">EN 643 · {d.code}</bdi></p>
           <h1>{title}</h1>
           <p>{desc}</p>
-          <div className={styles.actions}><Link className={styles.primary} href={`${buyerUrls[lang]}?grade=${grade}#prepare`}>{grade === "occ" ? (ar ? "اطلب عرض سعر لكرتون OCC" : fr ? "Demander une cotation OCC" : "Request an OCC quote") : (ar ? "اطلب عرض سعر" : fr ? "Demander une cotation" : "Request a quotation")}</Link></div>
+          <GradeContactActions lang={lang} quoteHref={quoteHref} quoteLabel={quoteLabel} contactHref={home + "#contact"} />
         </div>
         <figure className={styles.heroPhoto}><Image src={"/images/editorial/" + d.image} alt={(ar ? "صورة توضيحية: " : fr ? "Illustration : " : "Illustration: ") + title} fill priority sizes="(max-width: 820px) 100vw, 48vw" /><figcaption>{ar ? "صورة توضيحية" : fr ? "Visuel d’illustration" : "Illustrative image"}</figcaption></figure>
       </div>
     </section>
+    {grade === "occ" && <OccBuyerQuestions lang={lang} quoteHref={quoteHref} quoteLabel={quoteLabel} />}
     <section className={styles.section}>
       <h2>{ar ? "ما الذي يجب ذكره في الطلب؟" : fr ? "Préparer votre demande" : "What to include in your enquiry"}</h2>
       <p className={styles.intro}>{ar ? "اذكر الكمية وطريقة التعبئة ومكان التحميل أو ميناء الوصول، وأي متطلبات تتعلق بالجودة وموعد الشحن." : fr ? "Précisez le tonnage, le conditionnement, le lieu de chargement ou le port de destination ainsi que vos exigences de qualité et de délai." : "Include tonnage, packing, loading location or destination port, and any quality or timing requirements."}</p>
