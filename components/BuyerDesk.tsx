@@ -15,11 +15,13 @@ const copy = {
     description: "Prepare a mill-ready request for OCC, NCC, mixed paper or SOP from Morocco. Specify tonnage, delivery port, Incoterm and your mill’s acceptance criteria.",
     intro: "Specify the grade, tonnage and delivery terms your mill needs. Get a structured brief you can share with us or with your purchasing team.",
     start: "Build my request", guide: "Read the buying checklist", sourcing: "Sourcing from Morocco",
-    checklist: "Three things to agree before booking",
+    checklist: "Before you confirm a shipment",
+    checklistIntro: "You don’t need every detail to request a price. Confirm these three points before placing an order.",
+    checklistAction: "Go to my quote request",
     items: [
-      ["Use the grade and the spec", "Use the EN 643 reference where relevant and attach your mill specification if it differs. A trade name or an OCC ratio alone doesn’t define moisture, non-paper components or other acceptance limits."],
-      ["Make the quote comparable", "Ask for the named port, Incoterm, shipment window and validity. Check which destination charges are included before comparing offers."],
-      ["Agree on evidence and documents", "Specify any bale photos, test or inspection requirements, and the documents your mill needs before booking. For a trial lot, agree on how the mill will assess it before discussing recurring volumes."],
+      ["Confirm what your mill will accept", "Give the grade and, where applicable, its EN 643 reference. State your limits for moisture and non-paper material, and flag any other material your mill rejects."],
+      ["Check what the price covers", "Confirm the price per metric tonne, currency, Incoterm and named port (e.g. CFR Gemlik). Check which destination charges are included, the loading window and when the offer expires."],
+      ["Agree on checks and paperwork", "Decide what you need to see before loading, such as bale photos or an inspection report, and which shipping documents you’ll need. For a trial lot, agree on how your mill will assess it."],
     ],
     source: "Technical reference: Cepi’s recovered paper quality-control guidelines",
     footer: "Casablanca, Morocco",
@@ -30,11 +32,13 @@ const copy = {
     description: "Préparez votre demande d’achat de papier et carton de récupération au Maroc : OCC, NCC, papiers mélangés, SOP, tonnage, port et Incoterm.",
     intro: "Indiquez la qualité, le tonnage et les conditions de livraison dont votre papeterie a besoin. Obtenez un cahier des charges à partager avec TOHIRE ou votre équipe achats.",
     start: "Préparer ma demande", guide: "Voir la checklist d’achat", sourcing: "Approvisionnement au Maroc",
-    checklist: "Trois points à convenir avant de réserver",
+    checklist: "Avant de confirmer une expédition",
+    checklistIntro: "Inutile d’avoir tous les détails pour demander un prix. Validez ces trois points avant de passer commande.",
+    checklistAction: "Accéder à ma demande de cotation",
     items: [
-      ["Précisez la qualité et ses limites", "Indiquez la référence EN 643 si elle s’applique et joignez le cahier des charges de l’usine s’il diffère. Un nom commercial ou un ratio OCC ne définit pas à lui seul les limites d’humidité, de composants non papetiers ou d’autres indésirables."],
-      ["Comparez des offres sur la même base", "Demandez le port nommé, l’Incoterm, la période d’expédition et la durée de validité. Vérifiez quels frais à destination sont inclus avant de comparer les prix."],
-      ["Convenez des contrôles et des documents", "Précisez les photos des balles, les tests ou inspections et les documents requis. Pour un lot d’essai, convenez des critères d’acceptation de l’usine avant d’envisager un programme régulier."],
+      ["Validez les critères de votre papeterie", "Indiquez la qualité et, si applicable, sa référence EN 643. Précisez vos limites d’humidité et de matières non papetières, ainsi que les matières que votre usine refuse."],
+      ["Vérifiez ce que couvre le prix", "Confirmez le prix par tonne, la devise, l’Incoterm et le port nommé (ex. : CFR Gemlik). Vérifiez les frais à destination inclus, la période de chargement et la date de validité de l’offre."],
+      ["Convenez des contrôles et des documents", "Précisez ce que vous souhaitez voir avant le chargement, par exemple des photos des balles ou un rapport d’inspection, ainsi que les documents d’expédition nécessaires. Pour un lot d’essai, convenez de la méthode d’évaluation avec votre usine."],
     ],
     source: "Référence technique : guide Cepi sur le contrôle qualité des papiers à recycler",
     footer: "Casablanca, Maroc",
@@ -45,11 +49,13 @@ const copy = {
     description: "حدد نوع الورق المسترجع والكمية وميناء الوصول وشروط التسليم للحصول على طلب عرض سعر جاهز للمشاركة.",
     intro: "حدد نوع المادة والكمية وشروط التسليم التي يحتاجها مصنعك. جهّز طلبا يمكنك مشاركته معنا أو مع فريق المشتريات.",
     start: "إعداد الطلب", guide: "نقاط للاتفاق قبل الشحن", sourcing: "التوريد من المغرب",
-    checklist: "ثلاث نقاط اتفق عليها قبل الشحن",
+    checklist: "قبل تأكيد الشحنة",
+    checklistIntro: "يمكنك طلب السعر دون تحديد كل التفاصيل. اتفق على هذه النقاط الثلاث قبل تأكيد الطلب.",
+    checklistAction: "الانتقال إلى طلب عرض السعر",
     items: [
-      ["حدد النوع والمواصفات", "اذكر مرجع EN 643 إن كان ينطبق وأرفق مواصفات مصنعك. الاسم التجاري وحده لا يحدد نسبة الرطوبة أو الشوائب المقبولة."],
-      ["قارن العروض على نفس الأساس", "اطلب اسم الميناء وشروط التسليم وفترة الشحن ومدة صلاحية العرض. اسأل عن الرسوم المشمولة في ميناء الوصول."],
-      ["اتفق على الفحص والوثائق", "حدد الصور أو الفحوصات والوثائق المطلوبة. إذا طلبت شحنة تجريبية، اتفق على طريقة تقييمها قبل طلب كميات منتظمة."],
+      ["حدد ما يقبله مصنعك", "اذكر نوع الورق ومرجع EN 643 إذا كان ينطبق. حدد الحد المسموح به للرطوبة والمواد غير الورقية، واذكر أي مواد أخرى لا يقبلها مصنعك."],
+      ["تحقق مما يشمله السعر", "أكد سعر الطن والعملة وشروط التسليم واسم الميناء (مثال: CFR Gemlik). اسأل عن الرسوم المشمولة في ميناء الوصول وفترة التحميل وتاريخ انتهاء العرض."],
+      ["اتفق على الفحص والوثائق", "حدد ما تريد مراجعته قبل التحميل، مثل صور البالات أو تقرير الفحص، واذكر وثائق الشحن المطلوبة. إذا كانت الشحنة تجريبية، اتفق على طريقة تقييمها في مصنعك."],
     ],
     source: "دليل Cepi لمراقبة جودة الورق المسترجع (بالإنجليزية)",
     footer: "الدار البيضاء، المغرب",
@@ -73,10 +79,17 @@ export default function BuyerDesk({ lang }: { lang: Lang }) {
         <div className={site.actions}><a href="#prepare" className={site.primary}>{t.start}</a><a href="#checklist" className={site.secondary}>{t.guide}</a></div>
       </div></section>
       <section aria-label={t.start} id="prepare" className={`${desk.wrap} ${desk.prepare}`}><QuoteBuilder lang={lang} /></section>
-      <section id="checklist" className={desk.checklist}><div className={desk.wrap}>
-        <h2>{t.checklist}</h2><ol>{t.items.map(([title, body], i) => <li key={title}><span aria-hidden="true">0{i+1}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
-        <a href="https://www.cepi.org/wp-content/uploads/2021/09/REC-18-024-002.pdf">{t.source} (PDF)</a>
-        <Link href={millUrls[lang]}>{t.sourcing}</Link>
+      <section id="checklist" aria-labelledby="buyer-checklist-heading" className={desk.checklist}><div className={desk.wrap}>
+        <h2 id="buyer-checklist-heading">{t.checklist}</h2>
+        <p className={desk.checklistIntro}>{t.checklistIntro}</p>
+        <ol>{t.items.map(([title, body], i) => <li key={title}><span aria-hidden="true">0{i+1}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
+        <div className={desk.checklistActions}>
+          <a href="#prepare" className={site.primary}>{t.checklistAction}</a>
+          <div className={desk.checklistResources}>
+            <a href="https://www.cepi.org/wp-content/uploads/2021/09/REC-18-024-002.pdf">{t.source} (PDF)</a>
+            <Link href={millUrls[lang]}>{t.sourcing}</Link>
+          </div>
+        </div>
       </div></section>
     </main>
     <footer className={site.footer}><div className={site.footerInner}><strong>TOHIRE TRADING MOROCCO SARL</strong><p>{t.footer}</p><a href="mailto:contact@tohiretrading.com">contact@tohiretrading.com</a></div></footer>
