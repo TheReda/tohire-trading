@@ -1,0 +1,14 @@
+.actions,.resources,.next{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+.actions{margin-top:1.55rem}
+.link{color:var(--ink);font-weight:650;display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:underline;text-underline-offset:.2em}
+.link:hover{text-decoration-thickness:.13em}
+.note{margin-top:.35rem;font-size:.9rem;color:#4c5750}
+.proof{margin-top:1.15rem;max-width:34rem;border:1px solid var(--line);border-radius:.75rem;background:#fff;padding:.9rem 1rem .45rem;font-size:.9rem;overflow-wrap:anywhere}
+.proof h2{margin-bottom:.28rem;font-size:1rem;font-weight:750}
+.proof p{color:#4c5750}
+.questions{padding-bottom:0}
+.questions summary:focus-visible{outline:3px solid #b46b20;outline-offset:4px;border-radius:.15rem}
+.next{max-width:50rem;margin-top:1.15rem;justify-content:space-between;background:#f3f4ed;border:1px solid var(--line);border-radius:.75rem;padding:1rem}
+:global(html[data-theme="dark"]) .note,:global(html[data-theme="dark"]) .proof p{color:var(--muted)}
+:global(html[data-theme="dark"]) .proof,:global(html[data-theme="dark"]) .next{background:var(--surface)}
+:global(html[data-theme="dark"]) .questions summary:focus-visible{outline-color:var(--theme-accent)}
