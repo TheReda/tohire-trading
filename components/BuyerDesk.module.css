@@ -19,10 +19,12 @@
 .mainButton{color:white;background:#173b2f}.mainButton:hover{background:#245341}
 .quietButton{color:#173b2f;text-decoration:underline;text-underline-offset:.16em}
 .checklist{background:#e7ecdf;padding-block:clamp(2rem,5vw,4rem)}
-.checklist ol{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.35rem 0}
-.checklist li{background:#f9faf3;border-top:3px solid #64846b;border-radius:.35rem;padding:1rem}
+.checklist ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.35rem 0}
+.checklist li{background:#fff;border:1px solid var(--line);border-top:3px solid #64846b;border-radius:.75rem;padding:clamp(1rem,2vw,1.35rem)}
 .checklist li>span{color:#426750;font-weight:760}.checklist h3{margin:.5rem 0;font-weight:760;font-size:1.15rem}
-.checklist a{display:block;width:fit-content;text-decoration:underline;text-underline-offset:.2em;margin-top:.8rem;font-weight:680}
+.checklistIntro,.checklist li p{max-width:64ch;color:#4c5750}
+.checklistActions,.checklistResources{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.2rem}
+.checklistResources a{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--ink);text-decoration:underline;text-underline-offset:.2em;font-weight:650}
 @media(max-width:780px){.workspace,.checklist ol{grid-template-columns:1fr}.wrap{width:calc(100% - 2rem)}}
 @media(max-width:470px){.inputs{grid-template-columns:1fr;gap:.74rem}}
 .hero{background:#f3f4ed;color:#202820;border-bottom:1px solid #e4e6de}
@@ -38,8 +40,10 @@
 :global(html[data-theme="dark"]) .quietButton,
 :global(html[data-theme="dark"]) .optional summary,
 :global(html[data-theme="dark"]) .checklist li>span,
-:global(html[data-theme="dark"]) .checklist a{color:var(--theme-link)}
+:global(html[data-theme="dark"]) .checklistResources a{color:var(--theme-link)}
 :global(html[data-theme="dark"]) .intro,
+:global(html[data-theme="dark"]) .checklistIntro,
+:global(html[data-theme="dark"]) .checklist li p,
 :global(html[data-theme="dark"]) .inputs small,
 :global(html[data-theme="dark"]) .output p,
 :global(html[data-theme="dark"]) .hint{color:var(--muted)}
